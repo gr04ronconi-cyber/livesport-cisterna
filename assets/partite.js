@@ -207,6 +207,73 @@ window.PARTITE = [
   ]
  },
  {
+  "id": "2026-11-13-san-lorenzo",
+  "data": "2026-11-13",
+  "ora": "",
+  "comp": "Serie C · 9ª giornata",
+  "tipo": "Campionato",
+  "casa": "Atletico San Lorenzo",
+  "ospite": "Cisterna Lady",
+  "gc": 3,
+  "go": 9,
+  "marcatori": [
+   "Bellato",
+   "Bellato",
+   "Bellato",
+   "Donadoni",
+   "Colantuono",
+   "Di Fazio",
+   "Bellato",
+   "Ruggieri",
+   "Ruggieri"
+  ],
+  "sport": "Calcio a 5 femminile",
+  "squadra": "Cisterna Lady",
+  "stato": "giocata",
+  "highlights": [
+   {
+    "tipo": "gol",
+    "titolo": "Gol 1-1 Bellato - lancio del nostro portiere, colpo di testa",
+    "yt": "ir6MW2KX9a4"
+   },
+   {
+    "tipo": "gol",
+    "titolo": "Gol 2-1 Bellato - azione nostra",
+    "yt": "Kn_tB86sy5w"
+   },
+   {
+    "tipo": "gol",
+    "titolo": "Gol 3-1 Bellato - azione nostra",
+    "yt": "3tqY4EYwdUM"
+   },
+   {
+    "tipo": "gol",
+    "titolo": "Gol 4-1 Donadoni - recupero palla",
+    "yt": "h_PJEDCWqAU"
+   },
+   {
+    "tipo": "gol",
+    "titolo": "Gol 5-1 Colantuono - azione nostra",
+    "yt": "6KQzERkrtQY"
+   },
+   {
+    "tipo": "gol",
+    "titolo": "Gol 6-2 Di Fazio - azione nostra",
+    "yt": "kMRjHVfJQ0E"
+   },
+   {
+    "tipo": "gol",
+    "titolo": "Gol 7-2 Bellato - azione nostra",
+    "yt": "Y14CWLHgINM"
+   },
+   {
+    "tipo": "gol",
+    "titolo": "Gol 8-2 Ruggieri - azione nostra",
+    "yt": "1dBY57FlRNs"
+   }
+  ]
+ },
+ {
   "id": "2026-12-02-valle-aurelia-coppa",
   "data": "2026-12-02",
   "ora": "",
