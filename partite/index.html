@@ -41,6 +41,18 @@
 .count{color:var(--muted);font-size:14px;margin:0 0 14px}
 
 /* ---------- archivio ---------- */
+.month-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:28px 0 12px;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.08)}
+.month-h:first-child{margin-top:0}
+.month-h h3{margin:0;font:600 22px/1.2 var(--display);letter-spacing:-.015em;text-transform:capitalize}
+.month-h small{color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:24px}
+.stat{padding:16px 18px;border-radius:var(--r);background:rgba(255,255,255,.74);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.05)}
+.stat b{display:block;font:600 30px/1 var(--display);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-size:14px}
+.res{display:inline-block;min-width:22px;margin-right:8px;padding:2px 7px;border-radius:6px;font:600 12px/1.4 var(--text);text-align:center;vertical-align:2px}
+.res--V{background:#e3f6ea;color:var(--green-ink)}.res--P{background:#eef0f4;color:#3b4252}.res--S{background:#fde8e9;color:#b3141b}
+.clips h4{margin:14px 0 10px;font:600 14px/1.2 var(--text);color:var(--muted)}
+.clips h4:first-child{margin-top:0}
 .matches{display:grid;gap:12px}
 .match{border-radius:var(--r);background:rgba(255,255,255,.74);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.05);overflow:hidden}
 .match > summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:190px minmax(0,1fr) auto 28px;gap:20px;align-items:center;padding:18px 22px;min-height:76px}
@@ -64,18 +76,9 @@
 .clip__media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .clip.is-playing .clip__media::after{display:none}
 .clip small{font-size:14px;line-height:1.35;color:#333}
-.tag{display:inline-block;margin-right:6px;padding:2px 8px;border-radius:999px;font:600 11px/1.5 var(--text);letter-spacing:.04em;text-transform:uppercase}
-.tag--gol{background:#e3f6ea;color:var(--green-ink)}
-.tag--parata{background:#eef0f4;color:#3b4252}
-
-/* ---------- campi ---------- */
-.venues{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
-.venue{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:72px;padding:14px 20px;border-radius:var(--r);
-  background:rgba(255,255,255,.74);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.05);text-decoration:none}
-.venue b{font:600 17px/1.3 var(--display)}
-.venue small{display:block;color:var(--muted);font-size:14px}
 
 @media (max-width:640px){
+  .stats{grid-template-columns:1fr 1fr}
   .fixture{grid-template-columns:1fr;gap:10px}
   .match > summary{grid-template-columns:minmax(0,1fr) auto 28px;gap:12px;padding:16px 18px}
   .match > summary .when{grid-column:1 / -1}
@@ -91,6 +94,7 @@
     <a class="brand" href="../" aria-label="Live Sport Cisterna, home"><img src="../assets/logo-mark-light.webp" alt="" width="47" height="34"></a>
     <ul class="menu">
       <li><a href="../partite/" aria-current="page">Partite</a></li>
+      <li><a href="../cisterna-lady/">Cisterna Lady</a></li>
       <li><a href="../partner/">Partner</a></li>
       <li><a href="../chi-siamo/">Chi siamo</a></li>
     </ul>
@@ -103,7 +107,7 @@
   <header class="page-head wrap">
     <p class="eyebrow">Partite</p>
     <h1>Ogni partita, <span>in diretta e in archivio.</span></h1>
-    <p>Le prossime dirette con data, ora e link a YouTube. Le partite giocate con risultato, marcatori e gli highlights di gol e parate.</p>
+    <p>Le prossime dirette con data, ora e link a YouTube. Le partite che abbiamo ripreso, con risultato, marcatrici e gli highlights di gol e parate.</p>
   </header>
 
   <section class="band" id="calendario" aria-labelledby="cal-h">
@@ -116,37 +120,30 @@
   <section class="band" id="archivio" aria-labelledby="arc-h">
     <div class="wrap"><div class="glass">
       <h2 id="arc-h">Archivio partite</h2>
+      <div class="stats" id="stats"></div>
       <div class="tools">
         <label class="search">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <span class="sr">Cerca una partita</span>
           <input id="q" type="search" placeholder="Cerca squadra, avversario o marcatrice…" autocomplete="off" spellcheck="false">
         </label>
-        <div class="chips" id="sports" role="group" aria-label="Filtra per sport"></div>
+        <div class="chips" id="filters" role="group" aria-label="Filtra le partite"></div>
       </div>
       <p class="count" id="count" aria-live="polite"></p>
-      <div class="matches" id="matches"></div>
+      <div id="matches"></div>
     </div></div>
   </section>
 
-  <section class="band" id="campi" aria-labelledby="campi-h">
-    <div class="wrap"><div class="glass">
-      <h2 id="campi-h">I campi <span>dove giochiamo.</span></h2>
-      <p class="lead">Tocca un campo per aprirlo in Mappe e avere le indicazioni.</p>
-      <div class="venues" id="venues"></div>
-    </div></div>
-  </section>
 </main>
 
 <footer class="footer">
   <div class="wrap">
     <img src="../assets/logo-mark-light.webp" alt="" width="47" height="34">
-    <nav aria-label="Link del sito"><a href="../">Home</a><a href="../partite/">Partite</a><a href="../partner/">Partner</a><a href="../chi-siamo/">Chi siamo</a><a href="../privacy/">Privacy</a><a href="../mister/">Area riservata</a></nav>
+    <nav aria-label="Link del sito"><a href="../">Home</a><a href="../partite/">Partite</a><a href="../cisterna-lady/">Cisterna Lady</a><a href="../partner/">Partner</a><a href="../chi-siamo/">Chi siamo</a><a href="../privacy/">Privacy</a></nav>
   </div>
 </footer>
 
 <script src="../assets/partite.js"></script>
-<script src="../assets/campi.js"></script>
 <script>
 (function(){
   var P = (window.PARTITE || []).slice();
@@ -169,39 +166,65 @@
       '<a class="btn btn--primary" href="' + link + '" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>Diretta</a></article>';
   }).join('') : '<p class="empty">Le prossime dirette saranno annunciate qui e sui social.</p>';
 
-  /* Archivio */
+  /* Archivio: partite riprese da noi, raggruppate per mese, filtri per competizione. */
   var played = P.filter(function(p){ return p.stato === 'giocata'; }).sort(function(a,b){ return a.data < b.data ? 1 : -1; });
-  var sports = ['Tutti'].concat(played.map(function(p){ return p.sport; }).filter(function(s,i,a){ return a.indexOf(s) === i; }));
-  var sport = 'Tutti';
-  var chips = document.getElementById('sports');
-  chips.innerHTML = sports.map(function(s){ return '<button type="button" class="chip" aria-pressed="' + (s === sport) + '">' + esc(s) + '</button>'; }).join('');
-  chips.addEventListener('click', function(e){ var b = e.target.closest('.chip'); if(!b) return; sport = b.textContent;
-    [].forEach.call(chips.children, function(c){ c.setAttribute('aria-pressed', c === b); }); draw(); });
+  function noi(p){ return p.casa === p.squadra ? [p.gc, p.go] : [p.go, p.gc]; }
+  function esito(p){ var n = noi(p); return n[0] > n[1] ? 'V' : n[0] < n[1] ? 'S' : 'P'; }
+  (function(){
+    var gf = 0, gs = 0, hl = 0, v = 0;
+    played.forEach(function(p){ var n = noi(p); gf += n[0]; gs += n[1]; hl += (p.highlights||[]).length; if (esito(p) === 'V') v++; });
+    document.getElementById('stats').innerHTML =
+      '<div class="stat"><b>' + played.length + '</b><small>partite riprese</small></div>' +
+      '<div class="stat"><b>' + v + '</b><small>vittorie</small></div>' +
+      '<div class="stat"><b>' + gf + '–' + gs + '</b><small>gol fatti e subiti</small></div>' +
+      '<div class="stat"><b>' + hl + '</b><small>highlights</small></div>';
+  })();
+  var FILTRI = [['Tutte', function(){ return true; }], ['Campionato', function(p){ return p.tipo === 'Campionato'; }], ['Coppa', function(p){ return p.tipo === 'Coppa'; }], ['Con highlights', function(p){ return (p.highlights||[]).length > 0; }]];
+  var filtro = 0;
+  var fbox = document.getElementById('filters');
+  fbox.innerHTML = FILTRI.map(function(f, i){ return '<button type="button" class="chip" data-i="' + i + '" aria-pressed="' + (i === filtro) + '">' + f[0] + '</button>'; }).join('');
+  fbox.addEventListener('click', function(e){ var b = e.target.closest('.chip'); if(!b) return; filtro = +b.dataset.i;
+    [].forEach.call(fbox.children, function(c){ c.setAttribute('aria-pressed', c === b); }); draw(); });
 
+  function clipBtn(h){ return '<button type="button" class="clip" data-yt="' + h.yt + '" aria-label="Guarda: ' + esc(h.titolo) + '"><span class="clip__media"><img src="https://i.ytimg.com/vi/' + h.yt + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></span>' +
+    '<small>' + esc(h.titolo.replace(/^(Gol|Parata sul) /,'')) + '</small></button>'; }
   function card(p){
-    var hl = p.highlights || [];
-    var clips = hl.length ? '<div class="clips"><h3>Highlights · ' + (function(){ var g = hl.filter(function(h){return h.tipo==='gol';}).length, s = hl.length - g; return [g ? g + (g === 1 ? ' gol' : ' gol') : '', s ? s + (s === 1 ? ' parata' : ' parate') : ''].filter(Boolean).join(', '); })() + '</h3><div class="clip-grid">' +
-      hl.map(function(h){ return '<button type="button" class="clip" data-yt="' + h.yt + '" aria-label="Guarda: ' + esc(h.titolo) + '"><span class="clip__media"><img src="https://i.ytimg.com/vi/' + h.yt + '/mqdefault.jpg" alt="" loading="lazy" width="320" height="180"></span>' +
-        '<small><span class="tag tag--' + h.tipo + '">' + h.tipo + '</span>' + esc(h.titolo.replace(/^(Gol|Parata sul) /,'')) + '</small></button>'; }).join('') + '</div></div>' : '';
-    var acts = '<div class="actions">' + (p.diretta ? '<a class="btn btn--primary" href="https://www.youtube.com/watch?v=' + p.diretta + '" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>Rivedi la diretta</a>' : '') + '</div>';
-    return '<details class="match"><summary><div class="when"><b>' + giorno(p.data) + '</b><small>' + esc(p.comp) + '</small></div>' +
-      '<div class="vs">' + esc(p.casa) + ' – ' + esc(p.ospite) + '<small>' + esc(p.sport) + (hl.length ? ' · ' + hl.length + ' highlights' : '') + '</small></div>' +
+    var hl = p.highlights || [], gol = hl.filter(function(h){ return h.tipo === 'gol'; }), par = hl.filter(function(h){ return h.tipo === 'parata'; });
+    var clips = hl.length ? '<div class="clips">' + (gol.length ? '<h4>Gol · ' + gol.length + '</h4><div class="clip-grid">' + gol.map(clipBtn).join('') + '</div>' : '') +
+      (par.length ? '<h4>Parate · ' + par.length + '</h4><div class="clip-grid">' + par.map(clipBtn).join('') + '</div>' : '') + '</div>' : '';
+    var info = [];
+    if (gol.length) info.push(gol.length + ' gol in video'); if (par.length) info.push(par.length + (par.length === 1 ? ' parata' : ' parate'));
+    var e = esito(p);
+    return '<details class="match" id="' + p.id + '"><summary><div class="when"><b>' + giorno(p.data) + '</b><small>' + esc(p.comp) + '</small></div>' +
+      '<div class="vs"><span class="res res--' + e + '" title="' + ({V:'Vittoria',P:'Pareggio',S:'Sconfitta'})[e] + '">' + e + '</span>' + esc(p.casa) + ' – ' + esc(p.ospite) + '<small>' + (info.length ? info.join(' · ') : 'Senza highlights') + '</small></div>' +
       '<div class="score">' + p.gc + '–' + p.go + '</div><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></span></summary>' +
-      '<div class="match__body">' + (p.marcatori && p.marcatori.length ? '<p class="scorers"><b>Marcatrici ' + esc(p.squadra) + ':</b> ' + esc(conta(p.marcatori)) + '</p>' : '') + (p.diretta ? acts : '') + clips + '</div></details>';
+      '<div class="match__body">' + (p.marcatori && p.marcatori.length ? '<p class="scorers"><b>Marcatrici ' + esc(p.squadra) + ':</b> ' + esc(conta(p.marcatori)) + '</p>' : '') +
+      (p.diretta ? '<div class="actions"><a class="btn btn--primary" href="https://www.youtube.com/watch?v=' + p.diretta + '" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>Rivedi la diretta</a></div>' : '') + clips + '</div></details>';
   }
   var q = document.getElementById('q');
   function draw(){
     var t = q.value.trim().toLowerCase();
     var list = played.filter(function(p){
-      if (sport !== 'Tutti' && p.sport !== sport) return false;
+      if (!FILTRI[filtro][1](p)) return false;
       if (!t) return true;
       return [p.casa, p.ospite, p.comp, p.sport, (p.marcatori||[]).join(' ')].join(' ').toLowerCase().indexOf(t) > -1;
     });
     document.getElementById('count').textContent = list.length + (list.length === 1 ? ' partita' : ' partite');
-    document.getElementById('matches').innerHTML = list.map(card).join('') || '<p class="empty">Nessuna partita trovata.</p>';
+    var html = '', mese = '';
+    list.forEach(function(p){
+      var x = d(p.data), m = MESI[x.getMonth()] + ' ' + x.getFullYear();
+      if (m !== mese){ if (mese) html += '</div>'; mese = m;
+        var n = list.filter(function(o){ var y = d(o.data); return MESI[y.getMonth()] + ' ' + y.getFullYear() === m; }).length;
+        html += '<div class="month-h"><h3>' + m + '</h3><small>' + n + (n === 1 ? ' partita' : ' partite') + '</small></div><div class="matches">'; }
+      html += card(p);
+    });
+    if (mese) html += '</div>';
+    document.getElementById('matches').innerHTML = html || '<p class="empty">Nessuna partita trovata.</p>';
+    if (location.hash){ var o = document.getElementById(location.hash.slice(1)); if (o && o.tagName === 'DETAILS') o.open = true; }
   }
   q.addEventListener('input', draw);
   draw();
+  if (location.hash){ var o = document.getElementById(location.hash.slice(1)); if (o) setTimeout(function(){ o.scrollIntoView(); }, 50); }
 
   /* Highlights: il video si carica solo quando lo tocchi (niente cookie YouTube prima). */
   document.getElementById('matches').addEventListener('click', function(e){
@@ -210,19 +233,13 @@
     b.querySelector('.clip__media').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0&playsinline=1" title="Highlight" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
   });
 
-  /* Campi */
-  var C = window.CAMPI || [];
-  document.getElementById('venues').innerHTML = C.map(function(c){
-    return '<a class="venue" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.mappa || (c.nome + ' ' + c.citta)) + '" target="_blank" rel="noopener"><span><b>' + esc(c.nome) + '</b><small>' + esc(c.citta) + (c.squadre ? ' · ' + esc(c.squadre) : '') + '</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>';
-  }).join('');
-  if (!C.length) document.getElementById('campi').hidden = true;
 
   /* Dati strutturati per Google: ogni partita come evento sportivo. */
   var ld = { '@context':'https://schema.org', '@graph': P.map(function(p){
     var e = { '@type':'SportsEvent', name: p.casa + ' - ' + p.ospite, sport: p.sport, startDate: p.data + (p.ora ? 'T' + p.ora + ':00+01:00' : ''),
       eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/MixedEventAttendanceMode',
       homeTeam: { '@type':'SportsTeam', name: p.casa }, awayTeam: { '@type':'SportsTeam', name: p.ospite },
-      location: { '@type':'Place', name: p.campo || p.casa, address: 'Lazio, Italia' },
+      
       organizer: { '@type':'Organization', name:'Live Sport Cisterna', url:'https://gr04ronconi-cyber.github.io/livesport-cisterna/' } };
     return e; }) };
   var s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);

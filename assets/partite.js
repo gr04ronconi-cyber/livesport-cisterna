@@ -2,44 +2,11 @@
    Per aggiungere una partita copia un blocco e cambia i dati. Generato da build_pub.py. */
 window.PARTITE = [
  {
-  "id": "2026-09-26-basic-academy",
-  "data": "2026-09-26",
-  "ora": "15:30",
-  "comp": "Serie C · 2ª giornata",
-  "casa": "Futsal Basic Academy",
-  "ospite": "Cisterna Lady",
-  "gc": 0,
-  "go": 3,
-  "marcatori": [
-   "Silvi",
-   "Di Fazio",
-   "Bellato"
-  ],
-  "sport": "Calcio a 5 femminile",
-  "squadra": "Cisterna Lady",
-  "stato": "giocata",
-  "highlights": []
- },
- {
-  "id": "2026-10-09-oxygene",
-  "data": "2026-10-09",
-  "ora": "21:00",
-  "comp": "Serie C · 4ª giornata",
-  "casa": "Oxygene",
-  "ospite": "Cisterna Lady",
-  "gc": 1,
-  "go": 5,
-  "marcatori": [],
-  "sport": "Calcio a 5 femminile",
-  "squadra": "Cisterna Lady",
-  "stato": "giocata",
-  "highlights": []
- },
- {
   "id": "2026-10-16-roma",
   "data": "2026-10-16",
   "ora": "21:00",
   "comp": "Serie C · 5ª giornata",
+  "tipo": "Campionato",
   "casa": "Cisterna Lady",
   "ospite": "Roma C5",
   "gc": 3,
@@ -75,6 +42,7 @@ window.PARTITE = [
   "data": "2026-10-23",
   "ora": "21:10",
   "comp": "Serie C · 6ª giornata",
+  "tipo": "Campionato",
   "casa": "Futsal Pontinia",
   "ospite": "Cisterna Lady",
   "gc": 0,
@@ -150,6 +118,7 @@ window.PARTITE = [
   "data": "2026-10-31",
   "ora": "21:00",
   "comp": "Serie C · 7ª giornata",
+  "tipo": "Campionato",
   "casa": "Club Latina Calcio a 5",
   "ospite": "Cisterna Lady",
   "gc": 1,
@@ -174,6 +143,7 @@ window.PARTITE = [
   "data": "2026-11-06",
   "ora": "21:00",
   "comp": "Serie C · 8ª giornata",
+  "tipo": "Campionato",
   "casa": "Cisterna Lady",
   "ospite": "Santa Severa Futsal",
   "gc": 5,
@@ -237,56 +207,11 @@ window.PARTITE = [
   ]
  },
  {
-  "id": "2026-11-13-san-lorenzo",
-  "data": "2026-11-13",
-  "ora": "21:00",
-  "comp": "Serie C · 9ª giornata",
-  "casa": "Atletico San Lorenzo",
-  "ospite": "Cisterna Lady",
-  "gc": 3,
-  "go": 9,
-  "marcatori": [
-   "Bellato",
-   "Bellato",
-   "Bellato",
-   "Donadoni",
-   "Colantuono",
-   "Di Fazio",
-   "Bellato",
-   "Ruggieri",
-   "Ruggieri"
-  ],
-  "diretta": "WuLSznhMWIY",
-  "sport": "Calcio a 5 femminile",
-  "squadra": "Cisterna Lady",
-  "stato": "giocata",
-  "highlights": []
- },
- {
-  "id": "2026-11-27-valle-aurelia",
-  "data": "2026-11-27",
-  "ora": "21:00",
-  "comp": "Serie C · 11ª giornata",
-  "casa": "Nuova Valle Aurelia",
-  "ospite": "Cisterna Lady",
-  "gc": 1,
-  "go": 3,
-  "marcatori": [
-   "Bellato",
-   "Colantuono",
-   "Bellato"
-  ],
-  "campo": "Don Calabria \"B\", Roma",
-  "sport": "Calcio a 5 femminile",
-  "squadra": "Cisterna Lady",
-  "stato": "giocata",
-  "highlights": []
- },
- {
   "id": "2026-12-02-valle-aurelia-coppa",
   "data": "2026-12-02",
   "ora": "",
   "comp": "Coppa Italia Serie C",
+  "tipo": "Coppa",
   "casa": "Cisterna Lady",
   "ospite": "Nuova Valle Aurelia",
   "gc": 8,
@@ -372,6 +297,7 @@ window.PARTITE = [
   "data": "2026-12-04",
   "ora": "21:00",
   "comp": "Serie C · 12ª giornata",
+  "tipo": "Campionato",
   "casa": "Cisterna Lady",
   "ospite": "Città di Formia",
   "gc": 7,
@@ -426,17 +352,5 @@ window.PARTITE = [
     "yt": "cfpkFUjqtHg"
    }
   ]
- },
- {
-  "id": "2026-12-11-olimpus",
-  "data": "2026-12-11",
-  "ora": "21:00",
-  "comp": "Serie C · 13ª giornata",
-  "casa": "Olimpus Tiburtina Roma",
-  "ospite": "Cisterna Lady",
-  "sport": "Calcio a 5 femminile",
-  "squadra": "Cisterna Lady",
-  "stato": "da giocare",
-  "highlights": []
  }
 ];
