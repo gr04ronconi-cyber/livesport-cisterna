@@ -139,6 +139,21 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
   .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
   .who span{display:none}
 }
+
+/* video più piccolo con info accanto */
+.stagebox{display:grid;grid-template-columns:minmax(0,1fr) clamp(260px,22vw,340px);gap:20px;align-items:start;margin-bottom:28px}
+.stagebox .player{width:min(100%,calc((100svh - 290px) * 16 / 9));min-width:min(100%,520px)}
+.info{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:4px;max-height:calc(100svh - 290px);overflow:auto;scrollbar-width:thin}
+.info .now{margin:0 0 14px;align-items:flex-start;flex-direction:column;gap:8px;font-size:15px;line-height:1.35}
+.facts{margin:0 0 16px;display:grid;gap:0;border-top:1px solid var(--line)}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:600;text-align:right}
+.facts .res{font:italic 800 22px/1 var(--display);color:var(--gold)}
+.goals{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.goals li{display:flex;gap:10px;align-items:baseline}
+.goals b{font:italic 800 17px/1 var(--display);color:var(--pink);min-width:38px}
+@media (max-width:1200px){.stagebox{grid-template-columns:minmax(0,1fr)}.stagebox .player{width:100%;min-width:0}.info{max-height:none}}
 </style>
 </head>
 <body>
@@ -261,6 +276,15 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
     document.querySelectorAll('.clip').forEach(b => { const c = all[+b.dataset.k];
       b.setAttribute('aria-current', String(!!playing && c.tipo === playing.tipo && c.n === playing.n)); });
   }
+  function info(p, att, dif, d) {
+    const goals = att.map(c => (String(c.titolo).match(/^Gol\s+([\d]+-[\d]+)\s+di\s+([^:(]+)/)||[]).slice(1)).filter(x => x.length);
+    return '<p class="label">In riproduzione</p><div class="now" id="now"></div>'+
+      '<dl class="facts"><div><dt>Data</dt><dd>'+(d?fmt.format(d):'–')+'</dd></div>'+
+      '<div><dt>Campo</dt><dd>'+(p.casa===false?'Trasferta':'In casa')+'</dd></div>'+
+      '<div><dt>Risultato</dt><dd class="res">'+score(p)+'</dd></div>'+
+      '<div><dt>Video</dt><dd>'+att.length+' attacco · '+dif.length+' difesa</dd></div></dl>'+
+      (goals.length ? '<p class="label">Gol nei video</p><ol class="goals">'+goals.map(g => '<li><b>'+esc(g[0])+'</b>'+esc(g[1].trim())+'</li>').join('')+'</ol>' : '');
+  }
   function render(i) {
     current = i; const p = partite[i], all = clipsOf(p), d = parseDate(p.data);
     list.querySelectorAll('.m').forEach(b => b.setAttribute('aria-current', String(+b.dataset.i === i)));
@@ -272,7 +296,7 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
     const group = (label, arr) => arr.length ? '<section class="group"><h3>'+label+'</h3>'+grid(arr)+'</section>' : '';
     main.innerHTML = '<div class="head"><div><p class="kicker">'+(d?fmt.format(d):'')+' · '+(p.casa===false?'Trasferta':'In casa')+'</p>'+
       '<h1 class="match">'+esc(title(p))+'</h1></div><div class="score">'+score(p)+'</div></div>'+
-      '<div class="player" id="player"></div><div class="now" id="now"></div>'+
+      '<div class="stagebox"><div class="player" id="player"></div><aside class="info" aria-label="Informazioni">'+info(p,att,dif,d)+'</aside></div>'+
       '<div class="tabs" role="tablist" aria-label="Filtra le azioni">'+
       '<button class="tab" role="tab" type="button" data-t="tutto">Tutte<span>'+all.length+'</span></button>'+
       '<button class="tab" role="tab" type="button" data-t="att">Attacco<span>'+att.length+'</span></button>'+
