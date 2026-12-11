@@ -97,7 +97,9 @@ main,.footer{position:relative;z-index:1}
 .frame img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- video ---------- */
-.media{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:center}
+.wide{--pad:clamp(10px,1vw,14px);display:block;width:calc(100% + 2*(clamp(24px,4.5vw,64px) - var(--pad)));max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:calc(var(--r) + 4px);background:#000;margin:calc(var(--pad) - clamp(24px,4.5vw,64px)) calc(var(--pad) - clamp(24px,4.5vw,64px)) clamp(32px,5vw,64px)}
+.media{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,88px);align-items:center}
+.media .reel{max-width:340px;justify-self:end}
 .media__text h2{margin-bottom:0}
 .media__text .btn{margin-top:28px}
 .lead{margin:18px 0 0;color:var(--muted);font-size:clamp(17px,1.35vw,19px);max-width:38ch;text-wrap:pretty}
@@ -134,6 +136,7 @@ main,.footer{position:relative;z-index:1}
 @media (max-width:820px){
   .channels{grid-template-columns:1fr}
   .media{grid-template-columns:1fr}
+  .media .reel{justify-self:center;max-width:300px}
   .collab{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:640px){
@@ -168,15 +171,15 @@ main,.footer{position:relative;z-index:1}
   </section>
 
   <section class="band" id="video" aria-labelledby="video-h">
-    <div class="wrap"><div class="glass media">
-      <div class="media__text">
-        <h2 id="video-h">Ogni partita, <span>ripresa da bordo campo.</span></h2>
-        <p class="lead">Il racconto della partita e le interviste a fine gara, come li pubblichiamo su Instagram.</p>
-        <a class="btn btn--primary" href="https://www.instagram.com/livesport.cisterna/" target="_blank" rel="noopener">Apri Instagram</a>
-      </div>
-      <div class="reels">
-        <video class="reel" id="reelEdit" src="assets/video/edit-partita.mp4" poster="assets/video/edit-partita.jpg" width="720" height="1280"
-          muted loop playsinline autoplay controls preload="metadata" aria-label="Video della partita del 4 dicembre"></video>
+    <div class="wrap"><div class="glass">
+      <video class="wide" id="reelEdit" src="assets/video/edit-partita-orizzontale.mp4" poster="assets/video/edit-partita-orizzontale.jpg" width="1280" height="720"
+        muted loop playsinline autoplay controls preload="metadata" aria-label="Video della partita del 4 dicembre"></video>
+      <div class="media">
+        <div class="media__text">
+          <h2 id="video-h">Ogni partita, <span>ripresa da bordo campo.</span></h2>
+          <p class="lead">Il racconto della partita e le interviste a fine gara, come li pubblichiamo su Instagram.</p>
+          <a class="btn btn--primary" href="https://www.instagram.com/livesport.cisterna/" target="_blank" rel="noopener">Apri Instagram</a>
+        </div>
         <video class="reel" src="assets/video/intervista-ruggieri.mp4" poster="assets/video/intervista-ruggieri.jpg" width="720" height="1280"
           playsinline controls preload="none" aria-label="Intervista a Ruggieri dopo la partita"></video>
       </div>
