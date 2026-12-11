@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /livesport-cisterna/mister/
+Sitemap: https://gr04ronconi-cyber.github.io/livesport-cisterna/sitemap.xml

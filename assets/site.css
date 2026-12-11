@@ -1,0 +1,105 @@
+/* Live Sport Cisterna: stile comune alle pagine interne (Partite, Partner, Chi siamo, Privacy).
+   Stessi colori e vetro della home: fondo bianco, logo grande sfocato sullo sfondo, contenuti su pannelli di vetro. */
+:root{
+  --bg:#ffffff; --surface:#f5f5f7; --line:#e8e8ea; --line-strong:#d2d2d7;
+  --ink:#111111; --muted:#6e6e73; --green:#1aa856; --green-ink:#0f7a3c; --red:#e5262d; --action:#111111; --on-action:#ffffff;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --wrap:1120px; --gut:clamp(20px,4vw,40px); --r:20px; --nav-h:68px;
+  --display:"Inter Tight","Inter",system-ui,-apple-system,sans-serif;
+  --text:"Inter",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;touch-action:manipulation;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance}
+[id]{scroll-margin-top:calc(var(--nav-h) + 16px)}
+.wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--gut));margin:0 auto;
+  padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.skip:focus-visible{top:12px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- barra ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:40;height:calc(var(--nav-h) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
+.nav::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.5);
+  backdrop-filter:blur(22px) saturate(1.9);-webkit-backdrop-filter:blur(22px) saturate(1.9);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.7),0 1px 0 rgba(0,0,0,.05);opacity:var(--solid,1)}
+.nav .wrap{position:relative;height:var(--nav-h);display:flex;align-items:center;gap:clamp(12px,2.4vw,32px)}
+.brand{display:block;width:47px;height:34px;flex:none;opacity:var(--mark,1);transition:opacity .2s linear}
+.brand img{width:100%;height:100%}
+.menu{display:flex;gap:4px;margin-left:auto;list-style:none;padding:0;margin-block:0}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:999px;font:500 15px/1 var(--text);color:var(--muted);text-decoration:none}
+.menu a:hover{color:var(--ink)}
+.menu a[aria-current="page"]{color:var(--ink);background:rgba(0,0,0,.05)}
+.nav .btn{flex:none}
+@media (max-width:820px){
+  .nav .wrap{flex-wrap:nowrap}
+  .menu{position:fixed;left:0;right:0;bottom:0;z-index:41;margin:0;justify-content:space-around;gap:0;
+    padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));
+    background:rgba(255,255,255,.72);backdrop-filter:blur(22px) saturate(1.9);-webkit-backdrop-filter:blur(22px) saturate(1.9);
+    box-shadow:inset 0 1px 0 rgba(0,0,0,.06)}
+  .menu a{font-size:13px;padding:0 10px}
+  .nav .btn{margin-left:auto}
+  body{padding-bottom:64px}
+}
+
+/* ---------- bottoni ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;
+  font:500 15px/1 var(--text);text-decoration:none;border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  transition:transform .15s var(--ease),background-color .15s linear}
+.btn:active{transform:scale(.97)}
+.btn--primary{background:var(--action);color:var(--on-action)}
+.btn--ghost{background:rgba(255,255,255,.7);color:var(--ink);border-color:var(--line-strong)}
+.btn--ghost:hover{background:#fff}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
+@media (max-width:640px){.nav .btn{padding:0 14px;font-size:14px}}
+
+/* ---------- sfondo: logo grande, sfocato ---------- */
+.backdrop{position:fixed;inset:0;z-index:0;display:grid;place-items:center;pointer-events:none}
+.backdrop img{width:clamp(220px,min(34vw,52vh),460px);height:auto;filter:blur(22px);opacity:.5;transform:scale(.9)}
+main,.footer{position:relative;z-index:1}
+
+/* ---------- testata di pagina ---------- */
+.page-head{padding:calc(var(--nav-h) + clamp(40px,8vw,96px)) 0 clamp(24px,4vw,40px)}
+.eyebrow{margin:0 0 10px;font:600 13px/1.2 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--green-ink)}
+.page-head h1{margin:0;font:600 clamp(40px,6.4vw,76px)/1.02 var(--display);letter-spacing:-.035em;max-width:16ch}
+.page-head h1 span{color:var(--muted)}
+.page-head p{margin:18px 0 0;color:var(--muted);font-size:clamp(17px,1.4vw,20px);max-width:46ch;text-wrap:pretty}
+
+/* ---------- pannelli di vetro ---------- */
+.glass{position:relative;border-radius:calc(var(--r) + 12px);padding:clamp(22px,4vw,56px);isolation:isolate;
+  background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.32));
+  backdrop-filter:blur(18px) saturate(2.2) brightness(1.04);-webkit-backdrop-filter:blur(18px) saturate(2.2) brightness(1.04);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.04),
+    0 1px 2px rgba(0,0,0,.04),0 24px 64px -24px rgba(0,0,0,.18)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(120% 60% at 0% 0%,rgba(255,255,255,.65),transparent 55%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.95)}}
+.band{padding-block:clamp(12px,2vw,24px)}
+.band h2{margin:0 0 clamp(20px,3vw,32px);font:600 clamp(28px,3.6vw,44px)/1.08 var(--display);letter-spacing:-.03em;max-width:20ch}
+.band h2 span{color:var(--muted)}
+.lead{margin:0 0 24px;color:var(--muted);font-size:clamp(16px,1.3vw,18px);max-width:52ch;text-wrap:pretty}
+.prose{max-width:64ch}
+.prose h3{margin:28px 0 6px;font:600 20px/1.3 var(--display)}
+.prose p,.prose li{color:#333;text-wrap:pretty}
+.prose ul{padding-left:20px}
+
+/* ---------- piè di pagina ---------- */
+.footer{margin-top:clamp(40px,6vw,80px);background:rgba(255,255,255,.6);backdrop-filter:blur(26px) saturate(1.9);-webkit-backdrop-filter:blur(26px) saturate(1.9);
+  border-top:1px solid rgba(255,255,255,.8);padding-block:32px calc(32px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.footer img{width:47px;height:34px}
+.footer nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+.footer a{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.footer a:hover{color:var(--ink)}
+
+@media (max-width:640px){
+  .glass{border-radius:24px}
+  .band .wrap{padding-left:12px;padding-right:12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
