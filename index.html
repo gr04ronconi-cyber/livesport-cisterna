@@ -81,6 +81,7 @@ main .btn--primary{background:#fff;color:#08080a}
 .stage__logo img{width:100%;height:100%}
 main,.footer{position:relative;z-index:1}
 html.dark{background:#08080a}
+.stage.off .stage__logo{visibility:hidden}
 .night{position:fixed;inset:0;z-index:0;background:#08080a;opacity:var(--d,0);pointer-events:none}
 .stage__ls{position:absolute;width:clamp(260px,min(52vw,62vh),760px);height:auto;filter:brightness(0) invert(1);opacity:calc(var(--d,0) * .13)}
 .stage__logo{opacity:calc((1 - var(--p,0) * .5) * (1 - var(--d,0)))}
@@ -98,8 +99,7 @@ html.dark .nav .btn--primary{background:#fff;color:#08080a}
 
 /* ---------- pannelli di vetro ---------- */
 .glass{position:relative;border-radius:calc(var(--r) + 12px);padding:clamp(24px,4.5vw,64px);isolation:isolate;
-  background:linear-gradient(180deg,rgba(28,28,32,.6),rgba(16,16,20,.48));
-  backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+  background:linear-gradient(180deg,rgba(26,26,30,.82),rgba(16,16,20,.74));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 0 0 1px rgba(255,255,255,.06),0 24px 64px -24px rgba(0,0,0,.6)}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
   background:radial-gradient(120% 60% at 0% 0%,rgba(255,255,255,.06),transparent 55%)}
@@ -114,11 +114,14 @@ html.dark .nav .btn--primary{background:#fff;color:#08080a}
 .frame img{width:100%;height:100%;object-fit:cover}
 
 /* ---------- video ---------- */
-.wide{display:block;width:100%;max-height:100vh;max-height:100svh;height:auto;aspect-ratio:16/9;object-fit:cover;background:#000;margin:0 0 clamp(14px,2vw,24px)}
-.media{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,6vw,88px);align-items:center}
-.media .reel{max-width:340px;justify-self:end}
-.media__text h2{margin-bottom:0}
-.media__text .btn{margin-top:28px}
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin-bottom:clamp(24px,3.5vw,44px)}
+.vhead h2{margin:0}
+.vrow{display:flex;gap:clamp(10px,1.2vw,16px)}
+.vbox{position:relative;margin:0;min-width:0;border-radius:var(--r);overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.vbox video{display:block;width:100%;height:100%;object-fit:cover}
+.vbox--wide{flex:1.7778 1 0%;aspect-ratio:16/9}
+.vbox--tall{flex:.5625 1 0%;aspect-ratio:9/16}
+.vbox figcaption{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff;font:500 13px/1.2 var(--text);pointer-events:none}
 .lead{margin:18px 0 0;color:var(--muted);font-size:clamp(17px,1.35vw,19px);max-width:38ch;text-wrap:pretty}
 .reels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .reel{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:var(--r);background:var(--surface)}
@@ -175,7 +178,9 @@ html.dark .nav .btn--primary{background:#fff;color:#08080a}
   .month .row--4 figure{flex:0 0 calc(50% - 5px)}
   .channels{grid-template-columns:1fr}
   .media{grid-template-columns:1fr}
-  .media .reel{justify-self:center;max-width:300px}
+  .vrow{flex-direction:column;align-items:center}
+  .vbox--wide{flex:none;width:100%}
+  .vbox--tall{flex:none;width:min(100%,300px)}
   .collab{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:640px){
@@ -217,17 +222,25 @@ html.dark .nav .btn--primary{background:#fff;color:#08080a}
   </section>
 
   <section class="band" id="video" aria-labelledby="video-h">
-    <video class="wide" id="reelEdit" src="assets/video/edit-partita-orizzontale.mp4" poster="assets/video/edit-partita-orizzontale.jpg" width="1280" height="720"
-        muted loop playsinline autoplay controls preload="metadata" aria-label="Video della partita del 4 dicembre"></video>
     <div class="wrap"><div class="glass">
-      <div class="media">
-        <div class="media__text">
+      <div class="vhead">
+        <div>
           <h2 id="video-h">Ogni partita, <span>ripresa da bordo campo.</span></h2>
           <p class="lead">Il racconto della partita e le interviste a fine gara, come li pubblichiamo su Instagram.</p>
-          <a class="btn btn--primary" href="https://www.instagram.com/livesport.cisterna/" target="_blank" rel="noopener">Apri Instagram</a>
         </div>
-        <video class="reel" src="assets/video/intervista-ruggieri.mp4" poster="assets/video/intervista-ruggieri.jpg" width="720" height="1280"
-          playsinline controls preload="none" aria-label="Intervista a Ruggieri dopo la partita"></video>
+        <a class="btn btn--primary" href="https://www.instagram.com/livesport.cisterna/" target="_blank" rel="noopener">Apri Instagram</a>
+      </div>
+      <div class="vrow">
+        <figure class="vbox vbox--wide">
+          <video id="reelEdit" src="assets/video/edit-partita-orizzontale.mp4" poster="assets/video/edit-partita-orizzontale.jpg" width="1280" height="720"
+            muted loop playsinline autoplay controls preload="metadata" aria-label="Video della partita del 4 dicembre"></video>
+          <figcaption>Cisterna Lady – Città di Formia · 4 dicembre</figcaption>
+        </figure>
+        <figure class="vbox vbox--tall">
+          <video src="assets/video/intervista-ruggieri.mp4" poster="assets/video/intervista-ruggieri.jpg" width="720" height="1280"
+            playsinline controls preload="none" aria-label="Intervista a Ruggieri dopo la partita"></video>
+          <figcaption>Intervista · Ruggieri</figcaption>
+        </figure>
       </div>
     </div></div>
   </section>
@@ -295,14 +308,19 @@ html.dark .nav .btn--primary{background:#fff;color:#08080a}
 /* Con "riduci movimento" il video della partita non parte da solo. */
 (function(){
   var v = document.getElementById('reelEdit');
-  if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  if (!v) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); return; }
+  /* parte solo quando è sullo schermo, si ferma quando esce: lo scorrimento resta fluido */
+  if ('IntersectionObserver' in window) new IntersectionObserver(function(e){
+    if (e[0].isIntersecting) { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); } else v.pause();
+  }, { threshold:.25 }).observe(v);
 })();
 /* Il logo resta grande e fermo al centro. Scorrendo scivola sullo sfondo: si rimpicciolisce appena,
    si sfoca e si schiarisce, e i pannelli di vetro gli passano sopra. Il marchio piccolo compare nella barra.
    Con "riduci movimento" il logo resta nitido in cima alla pagina e il resto scorre normale. */
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  var root = document.documentElement, nav = document.getElementById('nav'), video = document.getElementById('video');
+  var root = document.documentElement, nav = document.getElementById('nav'), video = document.getElementById('video'), stage = document.querySelector('.stage');
   var still = reduce.matches;
   if (still) nav.style.setProperty('--solid', 1);
   var ticking = false;
@@ -320,6 +338,7 @@ html.dark .nav .btn--primary{background:#fff;color:#08080a}
     var d = Math.min(1, Math.max(0, (vh - top) / (vh * .6)));
     root.style.setProperty('--d', d.toFixed(4));
     root.classList.toggle('dark', d > .5);
+    stage.classList.toggle('off', d > .999 && p > .999);
   }
   window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive:true });
   window.addEventListener('resize', update);
