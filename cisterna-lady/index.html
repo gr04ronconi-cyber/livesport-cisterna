@@ -3,41 +3,172 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cisterna Lady · Live Sport Cisterna</title>
-<meta name="description" content="Cisterna Lady, calcio a 5 femminile di Cisterna di Latina: le partite riprese da Live Sport Cisterna, highlights e area riservata allo staff.">
-<meta name="theme-color" content="#ffffff">
+<title>Partnership Cisterna Lady | Live Sport Cisterna</title>
+<meta name="description" content="Il Cisterna Lady è il partner fondatore di Live Sport Cisterna. Dirette, highlights, foto e interviste della squadra, raccontati insieme.">
+<meta name="theme-color" content="#07060a">
 <link rel="canonical" href="https://gr04ronconi-cyber.github.io/livesport-cisterna/cisterna-lady/">
-<meta property="og:title" content="Cisterna Lady · Live Sport Cisterna">
-<meta property="og:description" content="Cisterna Lady, calcio a 5 femminile di Cisterna di Latina: le partite riprese da Live Sport Cisterna, highlights e area riservata allo staff.">
-<meta property="og:image" content="https://gr04ronconi-cyber.github.io/livesport-cisterna/assets/share.jpg">
+<meta property="og:title" content="Partnership Cisterna Lady | Live Sport Cisterna">
+<meta property="og:description" content="Il Cisterna Lady è il partner fondatore di Live Sport Cisterna. Dirette, highlights, foto e interviste della squadra, raccontati insieme.">
+<meta property="og:image" content="https://gr04ronconi-cyber.github.io/livesport-cisterna/assets/partnership/01-partner-fondatore.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,700;1,700;1,800;1,900&family=Inter:wght@400;500;600&family=Great+Vibes&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 <style>
-.intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.intro img{width:clamp(110px,14vw,180px);height:auto}
-.intro h2{margin-bottom:12px}
-.letters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+body.cl{--pink:#ff2d95;--pink-2:#d81b72;--gold:#e8b85a;--gold-2:#f6d98f;--bg:#07060a;--bg-2:#0e0b12;--card:#141019;--line:#2a2230;
+  --ink:#f6f1f4;--muted:#b7a9b3;--cl-display:"Barlow Condensed","Arial Narrow",sans-serif;--script:"Great Vibes",cursive;
+  background:var(--bg);color:var(--ink)}
+html:has(body.cl){background:#07060a}
+.cl :focus-visible{outline-color:var(--pink)}
+/* barra e piè di pagina scuri */
+.cl .nav::before{background:rgba(7,6,10,.72);box-shadow:inset 0 -1px 0 var(--line)}
+.cl .brand img,.cl .footer img{filter:brightness(0) invert(1)}
+.cl .menu a{color:var(--muted)}
+.cl .menu a:hover{color:#fff}
+.cl .menu a[aria-current="page"]{color:#fff;background:rgba(255,45,149,.16)}
+.cl .nav .btn--primary{background:#fff;color:#07060a}
+@media (max-width:820px){.cl .menu{background:rgba(7,6,10,.82);box-shadow:inset 0 1px 0 var(--line)}}
+.cl .footer{background:var(--bg-2);border-top:1px solid var(--line);color:var(--muted);backdrop-filter:none;-webkit-backdrop-filter:none}
+.cl .footer a{color:var(--muted)}
+.cl .footer a:hover{color:#fff}
+
+/* tipografia stile Cisterna Lady */
+.k{margin:0;font:700 14px/1.2 var(--cl-display);letter-spacing:.32em;text-transform:uppercase;color:var(--pink)}
+.t{margin:8px 0 18px;font:italic 900 clamp(40px,6.4vw,80px)/.92 var(--cl-display);text-transform:uppercase;letter-spacing:.005em;text-wrap:balance}
+.t .s{font-family:var(--script);font-style:normal;font-weight:400;text-transform:none;color:var(--gold);font-size:.82em;letter-spacing:0;text-shadow:0 0 18px rgba(232,184,90,.35)}
+.t .p{color:var(--pink);text-shadow:0 0 10px rgba(255,45,149,.8),0 0 34px rgba(255,45,149,.5)}
+.txt{color:var(--muted);font-size:clamp(16px,1.35vw,18px);max-width:58ch;text-wrap:pretty}
+.txt p{margin:0 0 16px}
+.neon{height:2px;width:120px;margin:26px 0 0;border-radius:2px;background:var(--pink);box-shadow:0 0 12px var(--pink),0 0 30px var(--pink)}
+.sec{position:relative;padding-block:clamp(72px,10vw,130px)}
+.sec + .sec{border-top:1px solid rgba(42,34,48,.6)}
+.alt{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%)}
+
+/* bottoni */
+.cbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;
+  font:700 15px/1 var(--cl-display);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--pink);color:#fff;
+  transition:background-color .2s,box-shadow .2s,transform .15s}
+.cbtn:active{transform:scale(.97)}
+.cbtn--pink{background:var(--pink)}
+.cbtn--pink:hover{box-shadow:0 0 26px rgba(255,45,149,.65)}
+.cbtn--line:hover{background:rgba(255,45,149,.14)}
+.cbtn--gold{border-color:var(--gold);color:var(--gold-2)}
+.cbtn--gold:hover{background:rgba(232,184,90,.12)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+
+/* apertura */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:calc(var(--nav-h) + clamp(36px,7vw,80px)) 0 clamp(64px,8vw,110px)}
+.hero::before{content:"";position:absolute;z-index:-1;width:900px;height:900px;border-radius:50%;right:-260px;top:-240px;
+  background:radial-gradient(circle,rgba(255,45,149,.22),transparent 62%)}
+.hero::after{content:"";position:absolute;z-index:-1;width:700px;height:700px;border-radius:50%;left:-320px;bottom:-360px;
+  background:radial-gradient(circle,rgba(232,184,90,.12),transparent 62%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,80px);align-items:center}
+.hero h1{margin:10px 0 20px;font:italic 900 clamp(48px,8vw,104px)/.88 var(--cl-display);text-transform:uppercase}
+.hero h1 .s{display:block;margin-top:.02em;font-family:var(--script);font-style:normal;font-weight:400;text-transform:none;color:var(--gold);font-size:.7em;text-shadow:0 0 18px rgba(232,184,90,.45)}
+.hero .sub{margin:0;color:var(--muted);font-size:clamp(17px,1.5vw,21px);max-width:40ch;text-wrap:pretty}
+.media{position:relative;justify-self:center;width:min(100%,420px)}
+.media img,.media video{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);
+  box-shadow:0 0 0 1px rgba(255,45,149,.25),0 30px 80px -20px rgba(255,45,149,.35),0 30px 60px rgba(0,0,0,.6)}
+.media video{display:none;aspect-ratio:9/16;object-fit:cover;width:min(100%,360px);margin-inline:auto;background:#000}
+.media.has-video img{display:none}
+.media.has-video video{display:block}
+
+/* storia */
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,90px);align-items:center}
+.story .txt p:first-child{color:#fff;font-size:clamp(18px,1.6vw,21px)}
+.crestvid{justify-self:center;width:min(100%,300px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#000;
+  box-shadow:0 0 40px rgba(255,45,149,.25)}
+.crestvid video{width:100%;height:100%;object-fit:cover;display:block}
+
+/* card */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px)}
+.card{position:relative;padding:26px 22px 24px;border-radius:18px;background:rgba(20,16,25,.8);border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
+.card:hover{border-color:rgba(255,45,149,.6);box-shadow:0 0 30px rgba(255,45,149,.18)}
+.card h3{margin:0 0 10px;font:italic 800 clamp(22px,2vw,26px)/1.05 var(--cl-display);text-transform:uppercase;letter-spacing:.01em}
+.card p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.card .n{display:block;margin-bottom:14px;font:italic 900 44px/1 var(--cl-display);color:transparent;-webkit-text-stroke:1.5px var(--pink);text-shadow:0 0 16px rgba(255,45,149,.45)}
+.card .ic{display:grid;place-items:center;width:42px;height:42px;margin-bottom:16px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold)}
+.together{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(32px,6vw,80px);align-items:center}
+.together .cards{grid-template-columns:1fr;gap:12px;margin-top:28px}
+.together .card{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 18px;align-items:start;padding:20px 22px}
+.together .card .n{grid-row:span 2;margin:0}
+.together .card h3{margin:2px 0 4px}
+.poster{justify-self:center;width:min(100%,420px)}
+.poster img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.55)}
+
+/* dove seguire */
+.follow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:34px;max-width:860px}
+.fl{display:flex;align-items:center;gap:16px;min-height:76px;padding:14px 20px;border-radius:16px;background:rgba(20,16,25,.8);border:1px solid var(--line);
+  color:#fff;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.fl:hover{border-color:var(--pink);box-shadow:0 0 24px rgba(255,45,149,.25)}
+.fl svg{flex:none;width:26px;height:26px}
+.fl b{display:block;font:italic 800 21px/1.05 var(--cl-display);text-transform:uppercase}
+.fl small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+.fl .yt{color:#ff3b3b}.fl .fb{color:#4d8dff}.fl .ig{color:var(--pink)}
+
+/* galleria */
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,56px)}
+.posters figure{margin:0}
+.posters img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);transition:transform .4s,box-shadow .4s}
+.posters figure:hover img{transform:translateY(-4px);box-shadow:0 0 0 2px var(--pink),0 0 36px rgba(255,45,149,.4)}
+.posters figcaption,.shots figcaption{margin-top:10px;font:700 13px/1.3 var(--cl-display);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.shots-h{margin:clamp(48px,7vw,80px) 0 0;font:italic 800 clamp(26px,3vw,36px)/1 var(--cl-display);text-transform:uppercase}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:22px;padding-bottom:12px;scrollbar-width:thin;scrollbar-color:var(--pink) transparent}
+.shots figure{flex:0 0 min(80vw,520px);margin:0;scroll-snap-align:start}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.shots figcaption{color:var(--gold-2)}
+
+/* chiusura */
+.close{text-align:center;overflow:hidden;isolation:isolate}
+.close::before{content:"";position:absolute;z-index:-1;inset:auto 50% 0 auto;width:1000px;height:600px;translate:50% 40%;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(255,45,149,.22),transparent 65%)}
+.close .txt{margin-inline:auto}
+.close .t{margin-inline:auto;max-width:18ch}
+.duo{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,44px);margin:0 auto clamp(28px,4vw,44px)}
+.duo img{width:clamp(96px,13vw,150px);height:auto}
+.duo .ls{border-radius:50%;background:#000;box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(232,184,90,.3)}
+.duo .amp{font:400 clamp(44px,6vw,64px)/1 var(--script);color:var(--gold)}
+.big{margin:34px 0 0;font:400 clamp(46px,7.5vw,92px)/1.05 var(--script);color:var(--gold);text-shadow:0 0 24px rgba(232,184,90,.4)}
+.close .btns{justify-content:center}
+
+/* partite e area riservata */
+.letters{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;margin-top:clamp(28px,4vw,44px)}
 .letters img{width:100%;height:auto}
-.games{display:grid;gap:10px}
-.game{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:18px;align-items:center;min-height:68px;padding:14px 20px;border-radius:var(--r);
-  background:rgba(255,255,255,.74);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.05);text-decoration:none}
-.game:hover{background:#fff}
-.game b{font:600 17px/1.3 var(--display)}
-.game small{display:block;color:var(--muted);font-size:14px}
-.game .score{font:600 22px/1 var(--display);font-variant-numeric:tabular-nums}
-.private{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.private h2{margin-bottom:8px}
-.private .lead{margin:0}
-.lock{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#111;color:#fff;margin-bottom:14px}
-@media (max-width:820px){.intro{grid-template-columns:1fr}.game{grid-template-columns:1fr auto}.game .when{grid-column:1 / -1}}
+.games{display:grid;gap:10px;margin-top:clamp(28px,4vw,44px)}
+.game{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:18px;align-items:center;min-height:70px;padding:14px 22px;border-radius:16px;
+  background:rgba(20,16,25,.8);border:1px solid var(--line);color:#fff;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.game:hover{border-color:var(--pink);box-shadow:0 0 24px rgba(255,45,149,.22)}
+.game b{font:italic 800 21px/1.1 var(--cl-display);text-transform:uppercase}
+.game .when b{color:var(--gold)}
+.game small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.game .score{font:italic 900 30px/1 var(--cl-display);font-variant-numeric:tabular-nums;color:var(--pink);text-shadow:0 0 14px rgba(255,45,149,.5)}
+.private{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(26px,4vw,48px);border-radius:24px;
+  background:linear-gradient(135deg,rgba(255,45,149,.14),rgba(20,16,25,.9) 55%);border:1px solid rgba(255,45,149,.35)}
+.private .t{font-size:clamp(34px,4.4vw,52px);margin-bottom:8px}
+.private p{margin:0;color:var(--muted)}
+.lock{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold);color:var(--gold);margin-bottom:14px}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+  .hero .wrap,.story,.together{grid-template-columns:1fr}
+  .media{width:min(100%,380px)}
+  .follow{grid-template-columns:1fr}
+  .posters{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .posters figcaption{font-size:11px;letter-spacing:.1em}
+  .letters{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .game{grid-template-columns:minmax(0,1fr) auto}.game .when{grid-column:1 / -1}
+}
+@media (max-width:560px){.cards{grid-template-columns:1fr}.posters{grid-template-columns:1fr 1fr}.posters figure:first-child{grid-column:1 / -1}}
 </style>
 </head>
-<body>
+<body class="cl">
 <a class="skip" href="#contenuto">Vai ai contenuti</a>
 <header class="nav">
   <div class="wrap">
@@ -51,44 +182,153 @@
     <a class="btn btn--primary" href="https://www.youtube.com/@Livesportcisterna" target="_blank" rel="noopener"><span class="live-dot" aria-hidden="true"></span>YouTube</a>
   </div>
 </header>
-<div class="backdrop" aria-hidden="true"><img src="../assets/logo-light.webp" alt="" width="960" height="1144"></div>
 <main id="contenuto">
-  <header class="page-head wrap">
-    <p class="eyebrow">Partner fondatore</p>
-    <h1><span translate="no">Cisterna Lady</span>, <span>in diretta.</span></h1>
-    <p>Calcio a 5 femminile di Cisterna di Latina. Le partite che riprendiamo, con risultati e highlights.</p>
-  </header>
-
-  <section class="band" aria-labelledby="cl-h">
-    <div class="wrap"><div class="glass">
-      <div class="intro">
-        <img src="../assets/cisterna-lady.png" alt="Stemma Cisterna Lady" width="240" height="240">
-        <div>
-          <h2 id="cl-h">In collaborazione con <span translate="no">Cisterna Lady</span>.</h2>
-          <p class="lead">Dirette, foto e video delle partite della squadra, insieme a lei.</p>
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div>
+        <p class="k">Partnership</p>
+        <h1 id="hero-h"><span translate="no">Cisterna Lady</span>, <span class="s">partner fondatore</span></h1>
+        <p class="sub">Live Sport Cisterna è nato con il Cisterna Lady. Insieme dalla prima diretta.</p>
+        <div class="btns">
+          <a class="cbtn cbtn--pink" href="https://www.youtube.com/@CisternaLady" target="_blank" rel="noopener">Guarda le dirette</a>
+          <a class="cbtn cbtn--line" href="#storia">Scopri la partnership</a>
         </div>
       </div>
-      <div class="letters" role="img" aria-label="La scritta CISTERNA LADY composta con le foto delle giocatrici" style="margin-top:clamp(24px,4vw,48px)">
-        <img src="../assets/collab/01-c.webp" alt="" width="720" height="760" loading="lazy"><img src="../assets/collab/02-i.webp" alt="" width="720" height="760" loading="lazy"><img src="../assets/collab/03-s.webp" alt="" width="720" height="760" loading="lazy"><img src="../assets/collab/04-t.webp" alt="" width="720" height="760" loading="lazy"><img src="../assets/collab/05-e.webp" alt="" width="720" height="760" loading="lazy"><img src="../assets/collab/06-r.webp" alt="" width="720" height="760" loading="lazy"><img src="../assets/collab/07-n.webp" alt="" width="720" height="760" loading="lazy"><img src="../assets/collab/08-a.webp" alt="" width="720" height="760" loading="lazy"><img src="../assets/collab/09-la.webp" alt="" width="720" height="760" loading="lazy"><img src="../assets/collab/10-dy.webp" alt="" width="720" height="760" loading="lazy">
+      <div class="media" id="heroMedia">
+        <img src="../assets/partnership/01-partner-fondatore.webp" alt="Live Sport Cisterna e Cisterna Lady, partner fondatore, stagione 2026/2027" width="1080" height="1350" fetchpriority="high">
+        <video muted loop playsinline preload="none" poster="../assets/partnership/07-video-copertina.jpg" data-src="../assets/partnership/07-video-partnership.mp4" aria-label="Video della partnership tra Live Sport Cisterna e Cisterna Lady" width="720" height="1280"></video>
       </div>
-    </div></div>
+    </div>
   </section>
 
-  <section class="band" aria-labelledby="games-h">
-    <div class="wrap"><div class="glass">
-      <h2 id="games-h">Le partite <span>con noi.</span></h2>
+  <section class="sec alt" id="storia" aria-labelledby="storia-h">
+    <div class="wrap story">
+      <div class="reveal">
+        <p class="k">La nostra storia</p>
+        <h2 class="t" id="storia-h">Tutto è iniziato <span class="p">da una diretta</span></h2>
+        <div class="txt">
+          <p>Volevamo far vedere le partite del Cisterna Lady anche a chi non poteva essere al palazzetto.</p>
+          <p>Da quella prima diretta è nato Live Sport Cisterna, il canale che racconta lo sport di Cisterna di Latina e dintorni. La società ci ha dato fiducia dal primo giorno.</p>
+          <p>Per questo il Cisterna Lady è il nostro partner fondatore: la squadra con cui è nato tutto.</p>
+        </div>
+        <div class="neon"></div>
+      </div>
+      <div class="crestvid reveal">
+        <video autoplay muted loop playsinline preload="metadata" aria-label="Logo del Cisterna Lady animato" src="../assets/partnership/08-logo-cisterna-lady.mp4"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="pf-h">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="k">Un riconoscimento che resta</p>
+        <h2 class="t" id="pf-h">Cosa significa <span class="s">partner fondatore</span></h2>
+        <div class="txt"><p>Il Cisterna Lady è la prima società che ha creduto in Live Sport Cisterna. Il titolo di partner fondatore è un riconoscimento che resta: lo trovate sul nostro canale, nei nostri profili e in ogni diretta della squadra.</p></div>
+      </div>
+      <div class="cards">
+        <article class="card reveal"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z"/></svg></span>
+          <h3>Nato con il Cisterna Lady</h3><p>“Live Sport Cisterna, nato con il Cisterna Lady”: lo scriviamo nella bio, nella descrizione del canale e nel video di presentazione.</p></article>
+        <article class="card reveal"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg></span>
+          <h3>Un grazie in ogni diretta</h3><p>In ogni diretta della squadra il telecronista ringrazia il Cisterna Lady come partner fondatore del canale.</p></article>
+        <article class="card reveal"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M2 14h20M8 21h8"/></svg></span>
+          <h3>Il loro logo e i loro sponsor</h3><p>Durante le dirette del Cisterna Lady il logo della squadra resta sempre a schermo, insieme alla fascia con gli sponsor della società.</p></article>
+        <article class="card reveal"><span class="ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M9 15l2 2 4-4"/></svg></span>
+          <h3>Priorità sulle date</h3><p>Le partite in casa del Cisterna Lady sono le prime che fissiamo in calendario.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" aria-labelledby="ins-h">
+    <div class="wrap together">
+      <div class="reveal">
+        <p class="k">Cosa facciamo</p>
+        <h2 class="t" id="ins-h">Insieme <span class="p">per la squadra</span></h2>
+        <div class="txt"><p>Ogni partita in casa del Cisterna Lady diventa una diretta, un racconto e un ricordo da condividere.</p></div>
+        <div class="cards">
+          <article class="card"><span class="n">01</span><h3>Dirette</h3><p>Le partite in casa in diretta sul canale YouTube del Cisterna Lady, con telecronaca, grafiche e risultato in tempo reale. Ogni diretta è a cura di Live Sport Cisterna.</p></article>
+          <article class="card"><span class="n">02</span><h3>Foto e highlights</h3><p>I gol e i momenti migliori di ogni partita, con le foto della serata. Escono in collaborazione tra i nostri profili e quelli del Cisterna Lady, su tutte e due le pagine.</p></article>
+          <article class="card"><span class="n">03</span><h3>Interviste</h3><p>Le voci del dopo partita: atlete, staff e società raccontano la gara e la stagione.</p></article>
+        </div>
+      </div>
+      <div class="poster reveal">
+        <img src="../assets/partnership/02-insieme.webp" alt="Dirette, foto e highlights, interviste: cosa facciamo insieme al Cisterna Lady" width="1080" height="1350" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="dove-h">
+    <div class="wrap reveal">
+      <p class="k">Seguici</p>
+      <h2 class="t" id="dove-h">Dove seguire <span class="s">il Cisterna Lady</span></h2>
+      <div class="txt"><p>Le dirette del Cisterna Lady vanno in onda sul canale YouTube della società. Highlights, foto e interviste escono sui profili di Live Sport Cisterna e del Cisterna Lady, in collaborazione.</p></div>
+      <div class="follow">
+        <a class="fl" href="https://www.youtube.com/@CisternaLady" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg><span><b>Canale YouTube Cisterna Lady</b><small>Le dirette della squadra</small></span></a>
+        <a class="fl" href="https://www.facebook.com/CisternaLady" target="_blank" rel="noopener"><svg class="fb" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12a12 12 0 1 0-13.9 11.9v-8.4H7.1V12h3V9.4c0-3 1.8-4.7 4.5-4.7 1.3 0 2.7.2 2.7.2v3h-1.5c-1.5 0-2 .9-2 1.9V12h3.4l-.5 3.5h-2.9v8.4A12 12 0 0 0 24 12z"/></svg><span><b>Pagina Facebook Cisterna Lady</b><small>Notizie della società</small></span></a>
+        <a class="fl" href="https://www.instagram.com/livesport.cisterna" target="_blank" rel="noopener"><svg class="ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg><span><b>Instagram Live Sport Cisterna</b><small>Highlights, foto e interviste</small></span></a>
+        <a class="fl" href="https://www.youtube.com/@Livesportcisterna" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9l5.4 3.1z"/></svg><span><b>Canale YouTube Live Sport Cisterna</b><small>Il nostro canale</small></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" aria-labelledby="prime-h">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="k">Stagione 2026/2027</p>
+        <h2 class="t" id="prime-h">Le prime dirette <span class="p">insieme</span></h2>
+        <div class="txt"><p>Coppa e campionato: le grafiche delle prime serate in diretta della stagione 2026/2027.</p></div>
+      </div>
+      <div class="posters">
+        <figure class="reveal"><img src="../assets/partnership/03-prime-dirette.webp" alt="Prime dirette della stagione: Coppa mercoledì 2 dicembre e Campionato venerdì 4 dicembre, ore 21" width="1080" height="1350" loading="lazy"><figcaption>Prime dirette</figcaption></figure>
+        <figure class="reveal"><img src="../assets/partnership/04-matchday-coppa.webp" alt="Match day Coppa del Cisterna Lady, 2 dicembre" width="1080" height="1350" loading="lazy"><figcaption>Coppa · 2 dicembre</figcaption></figure>
+        <figure class="reveal"><img src="../assets/partnership/05-matchday-campionato.webp" alt="Match day Campionato del Cisterna Lady, 4 dicembre" width="1080" height="1350" loading="lazy"><figcaption>Campionato · 4 dicembre</figcaption></figure>
+      </div>
+      <h3 class="shots-h reveal">Dal campo</h3>
+      <div class="shots" tabindex="0" aria-label="Foto delle partite del Cisterna Lady, scorri di lato">
+        <figure><img src="../assets/partnership/foto-formia-festa2.webp" alt="Le giocatrici del Cisterna Lady festeggiano a fine partita contro il Formia" width="1400" height="933" loading="lazy"><figcaption>Formia · 4 dicembre</figcaption></figure>
+        <figure><img src="../assets/partnership/foto-formia-festa1.webp" alt="Cisterna Lady in campo contro il Formia" width="1400" height="933" loading="lazy"><figcaption>Formia · 4 dicembre</figcaption></figure>
+        <figure><img src="../assets/partnership/foto-santasevera.webp" alt="Giocatrici del Cisterna Lady sorridenti in campo contro il Santa Severa" width="1400" height="933" loading="lazy"><figcaption>Santa Severa · 6 novembre</figcaption></figure>
+        <figure><img src="../assets/partnership/foto-pontinia.webp" alt="Esultanza del Cisterna Lady dopo un gol contro il Pontinia" width="1400" height="933" loading="lazy"><figcaption>Pontinia · 23 ottobre</figcaption></figure>
+        <figure><img src="../assets/partnership/foto-roma.webp" alt="Abbraccio tra le giocatrici del Cisterna Lady dopo un gol contro la Roma" width="1400" height="933" loading="lazy"><figcaption>Roma · 16 ottobre</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec close" aria-labelledby="aperto-h">
+    <div class="wrap reveal">
+      <div class="duo">
+        <img class="ls" src="../assets/partnership/06-logo-livesport.png" alt="Logo Live Sport Cisterna" width="600" height="600" loading="lazy">
+        <span class="amp" aria-hidden="true">&amp;</span>
+        <img src="../assets/cisterna-lady.png" alt="Stemma Cisterna Lady" width="240" height="240" loading="lazy">
+      </div>
+      <h2 class="t" id="aperto-h">Un canale aperto a tutto <span class="p">lo sport di Cisterna</span></h2>
+      <div class="txt">
+        <p>Live Sport Cisterna è un canale indipendente, aperto a tutte le società della zona. Più squadre raccontiamo, più persone seguono il canale, e più visibilità arriva a tutti, a partire dal nostro partner fondatore.</p>
+        <p>Grazie Cisterna Lady: alla società, allo staff e alle ragazze. Questo canale è nato con voi.</p>
+      </div>
+      <p class="big">Insieme, in ogni diretta.</p>
+      <div class="btns"><a class="cbtn cbtn--gold" href="https://ig.me/m/livesport.cisterna" target="_blank" rel="noopener">Porta la tua squadra in diretta</a></div>
+    </div>
+  </section>
+
+  <section class="sec alt" aria-labelledby="games-h">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="k">Archivio</p>
+        <h2 class="t" id="games-h">Le partite <span class="s">con noi</span></h2>
+      </div>
       <div class="games" id="games"></div>
-    </div></div>
+    </div>
   </section>
 
-  <section class="band" id="area-riservata" aria-labelledby="ar-h">
-    <div class="wrap"><div class="glass private">
+  <section class="sec" id="area-riservata" aria-labelledby="ar-h">
+    <div class="wrap"><div class="private reveal">
       <div>
         <span class="lock" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
-        <h2 id="ar-h">Area riservata</h2>
-        <p class="lead">I video di analisi per lo staff tecnico, partita per partita. Serve la password.</p>
+        <h2 class="t" id="ar-h">Area riservata</h2>
+        <p>I video di analisi per lo staff tecnico, partita per partita. Serve la password.</p>
       </div>
-      <a class="btn btn--primary" href="../mister/">Entra nell'area riservata</a>
+      <a class="cbtn cbtn--pink" href="../mister/">Entra nell'area riservata</a>
     </div></div>
   </section>
 <script src="../assets/partite.js"></script>
@@ -103,6 +343,20 @@
     return '<a class="game" href="../partite/#' + p.id + '"><span class="when"><b>' + (+a[2]) + ' ' + M[a[1]-1] + '</b><small>' + esc(p.comp) + '</small></span>' +
       '<span><b>' + esc(p.casa) + ' – ' + esc(p.ospite) + '</b><small>' + (n ? n + ' highlights' : 'Senza highlights') + '</small></span><span class="score">' + p.gc + '–' + p.go + '</span></a>';
   }).join('');
+
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // video della partnership solo su schermi larghi; sul telefono resta la copertina
+  var media = document.getElementById('heroMedia'), v = media.querySelector('video');
+  if (!reduce && window.matchMedia('(min-width: 821px)').matches) {
+    v.src = v.dataset.src; media.classList.add('has-video');
+    var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
+  }
+  if (reduce) document.querySelectorAll('video[autoplay]').forEach(function(x){ x.removeAttribute('autoplay'); x.pause(); });
+
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || reduce) { els.forEach(function(e){ e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(en){ en.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(e){ io.observe(e); });
 })();
 </script>
 </main>
