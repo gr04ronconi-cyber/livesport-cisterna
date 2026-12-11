@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://gr04ronconi-cyber.github.io/livesport-cisterna/cisterna-lady/">
 <meta property="og:title" content="Partnership Cisterna Lady | Live Sport Cisterna">
 <meta property="og:description" content="Il Cisterna Lady è il partner fondatore di Live Sport Cisterna. Dirette, highlights, foto e interviste della squadra, raccontati insieme.">
-<meta property="og:image" content="https://gr04ronconi-cyber.github.io/livesport-cisterna/assets/partnership/01-partner-fondatore.webp">
+<meta property="og:image" content="https://gr04ronconi-cyber.github.io/livesport-cisterna/assets/cisterna-lady.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="../assets/favicon.png">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
@@ -69,12 +69,16 @@ html:has(body.cl){background:#07060a}
 .hero h1{margin:10px 0 20px;font:italic 900 clamp(48px,8vw,104px)/.88 var(--cl-display);text-transform:uppercase}
 .hero h1 .s{display:block;margin-top:.02em;font-family:var(--script);font-style:normal;font-weight:400;text-transform:none;color:var(--gold);font-size:.7em;text-shadow:0 0 18px rgba(232,184,90,.45)}
 .hero .sub{margin:0;color:var(--muted);font-size:clamp(17px,1.5vw,21px);max-width:40ch;text-wrap:pretty}
-.media{position:relative;justify-self:center;width:min(100%,420px)}
-.media img,.media video{display:block;width:100%;height:auto;border-radius:22px;border:1px solid var(--line);
-  box-shadow:0 0 0 1px rgba(255,45,149,.25),0 30px 80px -20px rgba(255,45,149,.35),0 30px 60px rgba(0,0,0,.6)}
-.media video{display:none;aspect-ratio:9/16;object-fit:cover;width:min(100%,360px);margin-inline:auto;background:#000}
-.media.has-video img{display:none}
-.media.has-video video{display:block}
+.media{position:relative;justify-self:center;width:min(100%,500px);padding:clamp(28px,4vw,48px) clamp(20px,3vw,36px);border-radius:26px;text-align:center;
+  background:radial-gradient(120% 80% at 50% 0%,rgba(255,45,149,.28),transparent 60%),linear-gradient(160deg,#1c0f1a,#0b080d);
+  border:1px solid rgba(255,45,149,.35);box-shadow:0 30px 80px -20px rgba(255,45,149,.35),0 30px 60px rgba(0,0,0,.6)}
+.pair{display:flex;align-items:center;justify-content:center;gap:clamp(12px,2.4vw,26px)}
+.pair img{width:clamp(110px,14vw,180px);height:auto}
+.pair .ls{border-radius:50%;background:#000;box-shadow:0 0 0 3px var(--gold),0 0 30px rgba(232,184,90,.35)}
+.pair .amp{font:400 clamp(44px,5vw,64px)/1 var(--script);color:var(--gold)}
+.pf{margin:clamp(22px,3vw,34px) 0 0;font:italic 900 clamp(38px,4.6vw,60px)/.9 var(--cl-display);text-transform:uppercase}
+.pf span{display:block;font-family:var(--script);font-style:normal;font-weight:400;text-transform:none;color:var(--gold);font-size:.85em;margin-top:.05em}
+.season{margin:14px 0 0;font:700 13px/1 var(--cl-display);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
 
 /* storia */
 .story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,6vw,90px);align-items:center}
@@ -195,9 +199,14 @@ html:has(body.cl){background:#07060a}
           <a class="cbtn cbtn--line" href="#storia">Scopri la partnership</a>
         </div>
       </div>
-      <div class="media" id="heroMedia">
-        <img src="../assets/partnership/01-partner-fondatore.webp" alt="Live Sport Cisterna e Cisterna Lady, partner fondatore, stagione 2026/2027" width="1080" height="1350" fetchpriority="high">
-        <video muted loop playsinline preload="none" poster="../assets/partnership/07-video-copertina.jpg" data-src="../assets/partnership/07-video-partnership.mp4" aria-label="Video della partnership tra Live Sport Cisterna e Cisterna Lady" width="720" height="1280"></video>
+      <div class="media" aria-label="Live Sport Cisterna e Cisterna Lady, partner fondatore, stagione 2026/2027" role="img">
+        <div class="pair">
+          <img class="ls" src="../assets/partnership/06-logo-livesport.png" alt="" width="600" height="600" fetchpriority="high">
+          <span class="amp" aria-hidden="true">&amp;</span>
+          <img src="../assets/cisterna-lady.png" alt="" width="240" height="240" fetchpriority="high">
+        </div>
+        <p class="pf">Partner <span>fondatore</span></p>
+        <p class="season">Stagione 2026/2027</p>
       </div>
     </div>
   </section>
@@ -346,12 +355,6 @@ html:has(body.cl){background:#07060a}
   }).join('');
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // video della partnership solo su schermi larghi; sul telefono resta la copertina
-  var media = document.getElementById('heroMedia'), v = media.querySelector('video');
-  if (!reduce && window.matchMedia('(min-width: 821px)').matches) {
-    v.src = v.dataset.src; media.classList.add('has-video');
-    var pr = v.play(); if (pr && pr.catch) pr.catch(function(){});
-  }
   if (reduce) document.querySelectorAll('video[autoplay]').forEach(function(x){ x.removeAttribute('autoplay'); x.pause(); });
 
   var els = document.querySelectorAll('.reveal');
