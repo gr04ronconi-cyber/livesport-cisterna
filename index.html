@@ -22,7 +22,9 @@
 <style>
 /* Live Sport Cisterna, versione chiara e minima.
    Fondo bianco, testo quasi nero, verde e rosso solo quelli del logo.
-   Un solo movimento legato allo scroll: il logo che dal centro va nella barra in alto a sinistra. */
+   Un solo movimento legato allo scroll: il logo resta grande e fermo al centro, scorrendo
+   scivola sullo sfondo e si sfoca, mentre i contenuti gli passano sopra su pannelli di vetro
+   (approssimazione web dello stile Liquid Glass di Apple: sfocatura dello sfondo, saturazione, bordi di luce). */
 :root{
   --bg:#ffffff; --surface:#f5f5f7; --line:#e8e8ea; --line-strong:#d2d2d7;
   --ink:#111111; --muted:#6e6e73; --green:#1aa856; --red:#e5262d; --action:#111111; --on-action:#ffffff;
@@ -48,13 +50,12 @@ a{color:inherit}
 
 /* ---------- barra ---------- */
 .nav{position:fixed;inset:0 0 auto;z-index:40;height:calc(var(--nav-h) + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px)}
-.nav::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.8);
-  backdrop-filter:saturate(1.8) blur(20px);-webkit-backdrop-filter:saturate(1.8) blur(20px);
-  border-bottom:1px solid var(--line);opacity:var(--solid,0)}
+.nav::before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.42);
+  backdrop-filter:blur(22px) saturate(1.9);-webkit-backdrop-filter:blur(22px) saturate(1.9);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,.7),0 1px 0 rgba(0,0,0,.05);opacity:var(--solid,0)}
 .nav .wrap{position:relative;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:block;width:47px;height:34px}
+.brand{display:block;width:47px;height:34px;opacity:var(--mark,1);transition:opacity .2s linear}
 .brand img{width:100%;height:100%}
-html.fly-on .brand img{visibility:hidden}
 
 /* ---------- bottoni ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 20px;border-radius:999px;
@@ -62,23 +63,34 @@ html.fly-on .brand img{visibility:hidden}
 .btn--primary{background:var(--action);color:var(--on-action)}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
 
-/* ---------- apertura ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;
-  padding:calc(var(--nav-h) + 24px) var(--gut) 80px}
-.hero__inner{display:grid;justify-items:center;gap:clamp(28px,4.5vh,48px)}
-.hero__logo{width:clamp(190px,min(28vw,44vh),380px);aspect-ratio:960/1144}
-.hero__logo img{width:100%;height:100%}
-.fly{position:fixed;left:0;top:0;z-index:50;transform-origin:0 0;will-change:transform;pointer-events:none}
-.fly > div{position:absolute;inset:0}
-.fly img{width:100%;height:100%}
-.fly__top{clip-path:inset(0 0 39.8% 0)}
-.fly__low{clip-path:inset(60.2% 0 0 0);will-change:opacity}
-.hero__text{display:grid;gap:10px;max-width:30ch;will-change:opacity,transform}
+/* ---------- apertura: logo fermo al centro, poi sullo sfondo ---------- */
+.stage{position:fixed;inset:0;z-index:0;display:grid;place-items:center;pointer-events:none;
+  padding-bottom:clamp(150px,26vh,260px)}
+.stage__logo{width:clamp(190px,min(30vw,46vh),400px);aspect-ratio:960/1144;
+  transform:scale(calc(1 - var(--p,0) * .14));filter:blur(calc(var(--p,0) * 22px));opacity:calc(1 - var(--p,0) * .5);
+  will-change:transform,filter,opacity}
+.stage__logo img{width:100%;height:100%}
+main,.footer{position:relative;z-index:1}
+.hero{min-height:100vh;min-height:100svh;display:grid;align-items:end;justify-items:center;text-align:center;
+  padding:calc(var(--nav-h) + 24px) var(--gut) clamp(40px,9vh,96px)}
+.hero__text{display:grid;gap:10px;max-width:30ch;opacity:calc(1 - var(--p,0) * 2.2);transform:translateY(calc(var(--p,0) * -28px))}
 .hero h1{margin:0;font:600 clamp(26px,3.2vw,40px)/1.1 var(--display);letter-spacing:-.025em;text-wrap:balance}
 .hero p{margin:0;color:var(--muted);font-size:clamp(16px,1.25vw,18px);text-wrap:pretty}
 
+/* ---------- pannelli di vetro ---------- */
+.glass{position:relative;border-radius:calc(var(--r) + 12px);padding:clamp(24px,4.5vw,64px);isolation:isolate;
+  background:linear-gradient(180deg,rgba(255,255,255,.44),rgba(255,255,255,.28));
+  backdrop-filter:blur(18px) saturate(2.2) brightness(1.04);-webkit-backdrop-filter:blur(18px) saturate(2.2) brightness(1.04);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55),inset 0 -1px 0 rgba(0,0,0,.04),
+    0 1px 2px rgba(0,0,0,.04),0 24px 64px -24px rgba(0,0,0,.18)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+  background:radial-gradient(120% 60% at 0% 0%,rgba(255,255,255,.65),transparent 55%),
+             radial-gradient(90% 50% at 100% 100%,rgba(255,255,255,.35),transparent 60%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.94)}}
+
 /* ---------- foto ---------- */
-.band{padding-block:clamp(64px,9vw,128px)}
+.band{padding-block:clamp(20px,3vw,40px)}
+.band:first-of-type{padding-top:0}
 .band h2{margin:0 0 clamp(28px,4vw,48px);font:600 clamp(32px,4.6vw,56px)/1.05 var(--display);letter-spacing:-.03em;text-wrap:balance;max-width:18ch}
 .band h2 span{color:var(--muted)}
 .frame{position:relative;overflow:hidden;border-radius:var(--r);background:var(--surface);margin:0}
@@ -102,24 +114,32 @@ html.fly-on .brand img{visibility:hidden}
 /* ---------- social ---------- */
 .channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .channel{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:88px;padding:0 28px;border-radius:var(--r);
-  background:var(--surface);text-decoration:none;border:1px solid transparent}
+  background:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.05);text-decoration:none;border:1px solid transparent}
 .channel b{display:flex;align-items:center;gap:12px;font:600 20px/1.2 var(--display);letter-spacing:-.01em;min-width:0}
 .channel i{width:10px;height:10px;border-radius:50%;flex:none}
 .channel small{color:var(--muted);font-size:15px;white-space:nowrap}
 
 /* ---------- piè di pagina ---------- */
-.footer{border-top:1px solid var(--line);padding-block:32px calc(32px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
+.footer{margin-top:clamp(40px,6vw,80px);background:rgba(255,255,255,.55);backdrop-filter:blur(26px) saturate(1.9);-webkit-backdrop-filter:blur(26px) saturate(1.9);border-top:1px solid rgba(255,255,255,.8);padding-block:32px calc(32px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
 .footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .footer img{width:47px;height:34px}
 .footer__link{color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .footer__link:hover{color:var(--ink)}
 
+@media (prefers-reduced-motion:reduce){
+  .stage{position:absolute;height:100vh;height:100svh}
+  .stage__logo{transform:none;filter:none;opacity:1}
+  .hero__text{opacity:1;transform:none}
+}
 @media (max-width:820px){
   .channels{grid-template-columns:1fr}
   .media{grid-template-columns:1fr}
   .collab{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:640px){
+  .glass{border-radius:24px}
+  .stage__logo{width:min(62vw,42vh)}
+  .band .wrap{padding-left:12px;padding-right:12px}
         .nav .btn{padding:0 16px;font-size:14px}
 }
 </style>
@@ -137,21 +157,18 @@ html.fly-on .brand img{visibility:hidden}
   </div>
 </header>
 
+<div class="stage"><div class="stage__logo" id="stageLogo"><img src="assets/logo-light.webp" alt="Live Sport Cisterna" width="960" height="1144" fetchpriority="high"></div></div>
+
 <main id="top">
   <section class="hero" data-enter aria-labelledby="hero-h">
-    <div class="hero__inner">
-      <div class="hero__logo" id="heroLogo">
-        <img src="assets/logo-light.webp" alt="Live Sport Cisterna" width="960" height="1144" fetchpriority="high">
-      </div>
-      <div class="hero__text" id="heroText">
-        <h1 id="hero-h">Lo sport di Cisterna, in&nbsp;diretta.</h1>
-        <p>Le partite delle squadre di Cisterna di Latina su YouTube, con la telecronaca dal campo.</p>
-      </div>
+    <div class="hero__text" id="heroText">
+      <h1 id="hero-h">Lo sport di Cisterna, in&nbsp;diretta.</h1>
+      <p>Le partite delle squadre di Cisterna di Latina su YouTube, con la telecronaca dal campo.</p>
     </div>
   </section>
 
   <section class="band" id="video" aria-labelledby="video-h">
-    <div class="wrap media">
+    <div class="wrap"><div class="glass media">
       <div class="media__text">
         <h2 id="video-h">Ogni partita, <span>ripresa da bordo campo.</span></h2>
         <p class="lead">Il racconto della partita e le interviste a fine gara, come li pubblichiamo su Instagram.</p>
@@ -163,11 +180,11 @@ html.fly-on .brand img{visibility:hidden}
         <video class="reel" src="assets/video/intervista-ruggieri.mp4" poster="assets/video/intervista-ruggieri.jpg" width="720" height="1280"
           playsinline controls preload="none" aria-label="Intervista a Ruggieri dopo la partita"></video>
       </div>
-    </div>
+    </div></div>
   </section>
 
   <section class="band" id="cisterna-lady" aria-labelledby="lady-h">
-    <div class="wrap">
+    <div class="wrap"><div class="glass">
       <div class="collab">
         <img class="collab__crest" src="assets/cisterna-lady.png" alt="Stemma Cisterna Lady" width="240" height="240" loading="lazy">
         <div>
@@ -187,18 +204,18 @@ html.fly-on .brand img{visibility:hidden}
         <img src="assets/collab/09-la.webp" alt="" width="720" height="760" loading="lazy">
         <img src="assets/collab/10-dy.webp" alt="" width="720" height="760" loading="lazy">
       </div>
-    </div>
+    </div></div>
   </section>
 
   <section class="band" id="seguici" aria-labelledby="seguici-h">
-    <div class="wrap">
+    <div class="wrap"><div class="glass">
       <h2 id="seguici-h">Seguici <span>dove preferisci.</span></h2>
       <div class="channels">
         <a class="channel card" href="https://www.youtube.com/@Livesportcisterna" target="_blank" rel="noopener"><b translate="no"><i style="background:#ff0000" aria-hidden="true"></i>YouTube</b><small>Dirette</small></a>
         <a class="channel card" href="https://www.instagram.com/livesport.cisterna/" target="_blank" rel="noopener"><b translate="no"><i style="background:#e1306c" aria-hidden="true"></i>Instagram</b><small>Foto e reel</small></a>
         <a class="channel card" href="https://www.facebook.com/profile.php?id=61596945606104" target="_blank" rel="noopener"><b translate="no"><i style="background:#1877f2" aria-hidden="true"></i>Facebook</b><small>Risultati</small></a>
       </div>
-    </div>
+    </div></div>
   </section>
 </main>
 
@@ -216,56 +233,29 @@ html.fly-on .brand img{visibility:hidden}
   var v = document.getElementById('reelEdit');
   if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
 })();
-/* Il logo grande al centro scorre fino al suo posto nella barra in alto a sinistra.
-   Senza JavaScript o con "riduci movimento" il logo resta fermo al centro e il marchio piccolo sta già nella barra. */
+/* Il logo resta grande e fermo al centro. Scorrendo scivola sullo sfondo: si rimpicciolisce appena,
+   si sfoca e si schiarisce, e i pannelli di vetro gli passano sopra. Il marchio piccolo compare nella barra.
+   Con "riduci movimento" il logo resta nitido in cima alla pagina e il resto scorre normale. */
 (function(){
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduce.matches) return;
   var root = document.documentElement, nav = document.getElementById('nav');
-  var heroLogo = document.getElementById('heroLogo'), brand = document.getElementById('brand');
-  var text = document.getElementById('heroText');
-  var fly = document.createElement('div'); fly.className = 'fly'; fly.setAttribute('aria-hidden','true');
-  fly.innerHTML = '<div class="fly__top"><img src="assets/logo-light.webp" alt=""></div><div class="fly__low"><img src="assets/logo-light.webp" alt=""></div>';
-  document.body.appendChild(fly);
-  var low = fly.querySelector('.fly__low');
-  // dove sta il marchio LS (con la barra verde) dentro l'immagine intera
-  var MX = 5/960, MY = 5/1144, MH = 683/1144;
-  var a, b, dist, ticking = false;
-
-  function measure(){                                   // prima tutte le letture del layout, poi le scritture
-    var y = window.scrollY, r0 = heroLogo.getBoundingClientRect(), r1 = brand.getBoundingClientRect();
-    a = { x:r0.left, y:r0.top + y, w:r0.width, h:r0.height };
-    b = { x:r1.left, y:r1.top, h:r1.height };
-    dist = Math.max(240, Math.min(window.innerHeight * .62, a.y + a.h * .6));
-    fly.style.width = a.w + 'px'; fly.style.height = a.h + 'px';
-    update();
-  }
-  function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2; }
+  if (reduce.matches) { nav.style.setProperty('--solid', 1); return; }
+  var ticking = false;
   function update(){
     ticking = false;
-    var y = window.scrollY, raw = Math.min(1, Math.max(0, y / dist)), p = ease(raw);
-    var s1 = b.h / (a.h * MH), s = 1 + (s1 - 1) * p;
-    var x = a.x + ((b.x - MX * a.w * s1) - a.x) * p;
-    var top = (a.y - y) * (1 - p) + (b.y - MY * a.h * s1) * p;
-    fly.style.transform = 'translate3d(' + x + 'px,' + top + 'px,0) scale(' + s + ')';
-    low.style.opacity = Math.max(0, 1 - raw * 1.6);
-    text.style.opacity = Math.max(0, 1 - raw * 1.8);
-    text.style.transform = 'translateY(' + (-raw * 24) + 'px)';
-    nav.style.setProperty('--solid', Math.max(0, (raw - .55) / .45).toFixed(3));
+    var p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * .85)));
+    p = 1 - Math.pow(1 - p, 2);                           // parte veloce, si posa dolcemente
+    root.style.setProperty('--p', p.toFixed(4));
+    nav.style.setProperty('--solid', Math.max(0, (p - .5) / .5).toFixed(3));
+    nav.style.setProperty('--mark', Math.max(0, (p - .55) / .45).toFixed(3));
   }
-  heroLogo.style.visibility = 'hidden';
-  root.classList.add('fly-on');
   window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(update); } }, { passive:true });
-  window.addEventListener('resize', measure);
+  window.addEventListener('resize', update);
   if (reduce.addEventListener) reduce.addEventListener('change', function(){ location.reload(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-  measure();
-  // entrata al caricamento: il logo si posa una volta sola
+  update();
   if (!/HeadlessChrome/.test(navigator.userAgent)) {
-    [].forEach.call(fly.children, function(el){
-      el.animate([{ opacity:0, transform:'scale(.94)' }, { opacity:1, transform:'none' }],
-        { duration:1100, easing:'cubic-bezier(.22,1,.36,1)' });
-    });
+    document.getElementById('stageLogo').animate([{ opacity:0, transform:'scale(.94)' }, { opacity:1, transform:'scale(1)' }],
+      { duration:1100, easing:'cubic-bezier(.22,1,.36,1)', composite:'replace' });
   }
 })();
 </script>
