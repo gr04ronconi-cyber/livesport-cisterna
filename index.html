@@ -131,13 +131,11 @@ html.dark .nav .btn--primary{background:#fff;color:#08080a}
 .letters img{width:100%;height:auto}
 
 /* ---------- il mese ---------- */
-.month{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(110px,13vw,170px);gap:10px}
-.month figure{margin:0;border-radius:16px;overflow:hidden;background:var(--surface)}
+/* foto nel loro formato: righe a altezza uguale, nessun taglio (3:2 orizzontali, 2:3 verticale) */
+.month{display:grid;gap:10px}
+.month .row{display:flex;gap:10px}
+.month figure{margin:0;border-radius:16px;overflow:hidden;background:var(--surface);flex:var(--r) 1 0%;min-width:0;aspect-ratio:var(--r)}
 .month img{width:100%;height:100%;object-fit:cover}
-.month .m1{grid-column:span 4;grid-row:span 2}
-.month .m2{grid-column:span 2;grid-row:span 2}
-.month .m3,.month .m4,.month .m5{grid-column:span 2;grid-row:span 1}
-.month .m6{display:none}
 .month__foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .btn--ghost{background:rgba(255,255,255,.04);color:#f5f5f7;border-color:#3a3a42}
 .btn--ghost:hover{background:rgba(255,255,255,.1)}
@@ -173,11 +171,8 @@ html.dark .nav .btn--primary{background:#fff;color:#08080a}
   .menu a{font-size:13px;padding:0 10px}
   .nav .btn{margin-left:auto}
   body{padding-bottom:64px}
-  .month{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(120px,36vw,200px)}
-  .month .m1{grid-column:span 2;grid-row:span 2}
-  .month .m2{grid-column:span 1;grid-row:span 2}
-  .month .m3,.month .m4,.month .m5,.month .m6{grid-column:span 1;grid-row:span 1;display:block}
-  .month .m5{display:none}
+  .month .row--4{flex-wrap:wrap}
+  .month .row--4 figure{flex:0 0 calc(50% - 5px)}
   .channels{grid-template-columns:1fr}
   .media{grid-template-columns:1fr}
   .media .reel{justify-self:center;max-width:300px}
@@ -241,12 +236,8 @@ html.dark .nav .btn--primary{background:#fff;color:#08080a}
     <div class="wrap"><div class="glass">
       <h2 id="mese-h">Il mese di dicembre, <span>dal campo.</span></h2>
       <div class="month">
-        <figure class="m1"><img src="assets/mese/foto-01.webp" alt="Contrasto a centrocampo in Cisterna Lady - Città di Formia" width="1400" height="933" loading="lazy"></figure>
-        <figure class="m2"><img src="assets/mese/foto-04.webp" alt="I palloni pronti prima della partita" width="933" height="1400" loading="lazy"></figure>
-        <figure class="m3"><img src="assets/mese/foto-02.webp" alt="Giocatrice della Cisterna Lady in campo" width="1400" height="933" loading="lazy"></figure>
-        <figure class="m4"><img src="assets/mese/foto-03.webp" alt="Giocatrici in campo vicino alla porta" width="1400" height="933" loading="lazy"></figure>
-        <figure class="m5"><img src="assets/mese/foto-05.webp" alt="Azione in area di rigore" width="1400" height="933" loading="lazy"></figure>
-        <figure class="m6"><img src="assets/mese/foto-06.webp" alt="Le squadre in campo a fine partita" width="1400" height="933" loading="lazy"></figure>
+        <div class="row"><figure style="--r:1.5"><img src="assets/mese/foto-01.webp" alt="Contrasto a centrocampo in Cisterna Lady - Città di Formia" width="1400" height="933" loading="lazy"></figure><figure style="--r:0.6667"><img src="assets/mese/foto-04.webp" alt="I palloni pronti prima della partita" width="933" height="1400" loading="lazy"></figure></div>
+        <div class="row row--4"><figure style="--r:1.5"><img src="assets/mese/foto-02.webp" alt="Giocatrice della Cisterna Lady in campo" width="1400" height="933" loading="lazy"></figure><figure style="--r:1.5"><img src="assets/mese/foto-03.webp" alt="Giocatrici in campo vicino alla porta" width="1400" height="933" loading="lazy"></figure><figure style="--r:1.5"><img src="assets/mese/foto-05.webp" alt="Azione in area di rigore" width="1400" height="933" loading="lazy"></figure><figure style="--r:1.5"><img src="assets/mese/foto-06.webp" alt="Le squadre in campo a fine partita" width="1400" height="933" loading="lazy"></figure></div>
       </div>
       <div class="month__foot">
         <a class="btn btn--primary" href="https://www.instagram.com/livesport.cisterna/" target="_blank" rel="noopener">Tutte le storie su Instagram</a>
