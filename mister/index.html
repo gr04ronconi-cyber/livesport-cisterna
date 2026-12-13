@@ -184,6 +184,31 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
 .foto b{font:italic 800 26px/1 var(--display);text-transform:uppercase}
 .wait{background:var(--surface);border:1px dashed #3a3a43;border-radius:var(--r);padding:22px;color:var(--muted)}
 .wait b{color:var(--ink);display:block;margin-bottom:2px}
+
+/* menu dopo la password + pagina Media */
+.hub{min-height:calc(100svh - 68px);display:grid;align-content:center;gap:28px;padding:40px var(--gut)}
+.hub h1{margin:0;text-align:center;font:italic 800 clamp(40px,6vw,72px)/1 var(--display);text-transform:uppercase}
+.hub h1 span{color:var(--pink)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,32px)}
+.tile{display:grid;align-content:end;gap:10px;min-height:clamp(200px,34vh,360px);padding:clamp(24px,3vw,40px);text-align:left;cursor:pointer;
+  border-radius:28px;border:1px solid var(--line);background:linear-gradient(160deg,var(--surface2),var(--surface));transition:transform .2s,border-color .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--pink);box-shadow:0 0 50px rgba(255,45,149,.25)}
+.tile b{font:italic 800 clamp(44px,6vw,84px)/.9 var(--display);text-transform:uppercase}
+.tile small{font-size:clamp(15px,1.4vw,18px);color:var(--muted)}
+.tile+.tile b{color:var(--pink)}
+.mediapage{padding:28px var(--gut) 64px}
+.ptitle{margin:0 0 24px;font:italic 800 clamp(40px,5vw,64px)/1 var(--display);text-transform:uppercase}
+.mlist{display:grid;gap:18px}
+.mp{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.2vw,28px)}
+.mp header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:14px}
+.mp h2{margin:0;font:italic 800 clamp(28px,3vw,40px)/1 var(--display);text-transform:uppercase}
+.mres{font:italic 800 clamp(30px,3vw,44px)/1 var(--display);color:var(--gold)}
+.mrows{display:grid;border-top:1px solid var(--line)}
+.mrow{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.mrow .ico{color:var(--pink);font-size:14px;text-align:center}
+.mrow b{font-weight:600;font-size:16px}
+.soon2{color:var(--muted);font-size:14px}
+@media (max-width:700px){.tiles{grid-template-columns:1fr}.tile{min-height:150px}.who span{display:none}}
 </style>
 </head>
 <body>
@@ -191,6 +216,7 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
   <a class="home" href="../" aria-label="Live Sport Cisterna, torna al sito"><img src="../assets/logo-mark-light.webp" alt="" width="47" height="34"></a>
   <div class="who">
     <img src="../assets/cisterna-lady.png" alt="" width="32" height="32"><span>Area riservata <em>Cisterna Lady</em></span>
+    <button class="ghost" id="menu" type="button" hidden>‹ Menu</button>
     <button class="ghost" id="esci" type="button" hidden>Esci</button>
   </div>
 </header>
@@ -199,7 +225,7 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
   <form id="login" autocomplete="on">
     <img class="crest" src="../assets/cisterna-lady.png" alt="Stemma Cisterna Lady" width="96" height="96">
     <h1>Area <span>riservata</span></h1>
-    <p>Clip, video e foto, partita per partita. Inserisci la password che ti ha dato lo staff.</p>
+    <p>Area mister e media della squadra. Inserisci la password che ti ha dato lo staff.</p>
     <input type="text" name="username" value="cisterna-lady" autocomplete="username" hidden>
     <label for="pw">Password
       <input id="pw" name="password" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none" autocorrect="off">
@@ -207,6 +233,19 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
     <div class="err" id="err" aria-live="polite"></div>
     <button class="btn" type="submit" id="entra">Entra</button>
   </form>
+</section>
+
+<section class="hub" id="hub" hidden>
+  <h1>Area <span>riservata</span></h1>
+  <div class="tiles">
+    <button class="tile" type="button" data-go="mister"><b>Area mister</b><small>Clip di attacco e difesa</small></button>
+    <button class="tile" type="button" data-go="media"><b>Media</b><small>Video da scaricare e foto</small></button>
+  </div>
+</section>
+
+<section class="mediapage" id="media" hidden>
+  <h1 class="ptitle">Media</h1>
+  <div id="mediaList" class="mlist"></div>
 </section>
 
 <div class="wrap" id="area" hidden>
@@ -282,16 +321,28 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
   function show(dati) {
     squadra = dati.squadra || 'Cisterna Lady';
     partite = (dati.partite||[]).slice().sort((a,b) => String(b.data).localeCompare(String(a.data)));
-    gate.hidden = true; area.hidden = false; $('esci').hidden = false;
+    gate.hidden = true; $('esci').hidden = false;
+    const hs = location.hash.slice(1);
+    go(hs.startsWith('mister') ? 'mister' : hs === 'media' ? 'media' : 'hub');
     if (!partite.length) { main.innerHTML = '<div class="msg">Ancora nessuna partita. Aggiungila dalla pagina di gestione.</div>'; return; }
     list.innerHTML = partite.map((p,i) => { const d = parseDate(p.data);
       return '<li><button class="m" type="button" data-i="'+i+'"><span class="d"><span>'+(d?d.getDate():'–')+'</span><small>'+(d?MESI[d.getMonth()]:'')+'</small></span>'+
         '<span class="t">'+esc(p.avversario)+'<small>'+(p.casa===false?'Trasferta':'In casa')+'</small></span><span class="r">'+score(p)+'</span></button></li>'; }).join('');
-    let h = decodeURIComponent(location.hash.slice(1));
-    if (h.endsWith('/media')) { view = 'media'; h = h.slice(0, -6); }
-    const start = Math.max(0, partite.findIndex(p => key(p) === h));
-    render(start);
+    const h = decodeURIComponent(location.hash.slice(1)).replace(/^mister\/?/, '');
+    current = Math.max(0, partite.findIndex(p => key(p) === h));
+    if (!area.hidden) render(current);
   }
+
+  function go(where) {
+    $('hub').hidden = where !== 'hub'; area.hidden = where !== 'mister'; $('media').hidden = where !== 'media';
+    $('menu').hidden = where === 'hub';
+    if (where === 'media') { drawMedia(); history.replaceState(null, '', '#media'); }
+    if (where === 'hub') history.replaceState(null, '', location.pathname);
+    if (where === 'mister' && partite.length) render(current);
+    scrollTo(0, 0);
+  }
+  $('hub').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) go(b.dataset.go); });
+  $('menu').onclick = () => { const f = document.querySelector('#mplayer iframe, #player iframe'); if (f) f.remove(); go('hub'); };
 
   function setPlayer(c, auto) {
     const box = $('player'), now = $('now'); playing = c;
@@ -332,25 +383,19 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
     return { video:(m.video||[]).map(v => ({ titolo:v.titolo, d:gd(v.link) })), cartella:gd(m.cartella), foto:String(m.foto||'').trim() }; };
   const mediaCount = m => m.video.length + (m.foto ? 1 : 0);
 
-  function drawMedia(p) {
-    const m = mediaOf(p), box = $('view');
-    const card = (v,k) => '<article class="vc" data-k="'+k+'"><div class="th"'+(v.d&&v.d.thumb?' style="background-image:url(\''+v.d.thumb+'\')"':'')+'>'+
-      (v.d&&v.d.guarda?'<button class="play" type="button" data-k="'+k+'" aria-label="Guarda: '+esc(v.titolo)+'"><i></i></button>':(v.d?'':'<span class="soon">Video in arrivo</span>'))+'</div>'+
-      '<div class="body"><b>'+esc(v.titolo)+'</b><div class="acts">'+
-      (v.d&&v.d.scarica?'<a class="dl" href="'+esc(v.d.scarica)+'" target="_blank" rel="noopener">'+ICO_DL+'Scarica</a>':'')+
-      (v.d?'<a class="dl dl--ghost" href="'+esc(v.d.apri)+'" target="_blank" rel="noopener">'+ICO_OUT+'Apri su Drive</a>':'')+
-      '</div></div></article>';
-    box.innerHTML = '<div class="media">'+
-      '<section id="mbox" hidden><div class="mplayer" id="mplayer"></div></section>'+
-      '<section><div class="mhead"><h3>Video</h3>'+(m.cartella?'<a class="dl dl--ghost" href="'+esc(m.cartella.apri)+'" target="_blank" rel="noopener">'+ICO_OUT+'Cartella Drive della partita</a>':'')+'</div>'+
-        (m.video.length ? '<div class="vgrid">'+m.video.map(card).join('')+'</div>' : '<div class="wait"><b>Video in arrivo</b></div>')+'</section>'+
-      '<section><div class="mhead"><h3>Foto</h3></div>'+
-        (m.foto ? '<div class="foto"><b>Galleria foto</b><a class="dl" href="'+esc(m.foto)+'" target="_blank" rel="noopener">'+ICO_OUT+'Apri la galleria</a></div>' : '<div class="wait"><b>Foto in arrivo</b></div>')+'</section>'+
-      '</div>';
-    box.querySelectorAll('.play').forEach(b => b.onclick = () => { const v = m.video[+b.dataset.k], pl = $('mplayer');
-      $('mbox').hidden = false; pl.innerHTML = '<iframe src="'+esc(v.d.guarda)+'" title="'+esc(v.titolo)+'" allow="autoplay; fullscreen" allowfullscreen></iframe>';
-      box.querySelectorAll('.vc').forEach(c => c.setAttribute('aria-current', String(c.dataset.k === b.dataset.k)));
-      pl.scrollIntoView({behavior:'smooth',block:'center'}); });
+  function drawMedia() {
+    const box = $('mediaList');
+    const conMedia = partite.filter(p => mediaCount(mediaOf(p)));
+    if (!conMedia.length) { box.innerHTML = '<div class="wait"><b>Video e foto in arrivo</b></div>'; return; }
+    box.innerHTML = conMedia.map(p => { const m = mediaOf(p), d = parseDate(p.data);
+      return '<article class="mp"><header><div><p class="kicker">'+(d?fmt.format(d):'')+'</p><h2>'+esc(title(p))+'</h2></div><b class="mres">'+score(p)+'</b></header>'+
+        '<div class="mrows">'+
+        m.video.map(v => '<div class="mrow"><span class="ico">▶</span><b>'+esc(v.titolo)+'</b>'+
+          (v.d&&v.d.scarica?'<a class="dl" href="'+esc(v.d.scarica)+'" target="_blank" rel="noopener">'+ICO_DL+'Scarica</a>':
+           v.d?'<a class="dl" href="'+esc(v.d.apri)+'" target="_blank" rel="noopener">'+ICO_OUT+'Apri</a>':'<span class="soon2">In arrivo</span>')+'</div>').join('')+
+        (m.foto?'<div class="mrow"><span class="ico">◼</span><b>Foto della partita</b><a class="dl" href="'+esc(m.foto)+'" target="_blank" rel="noopener">'+ICO_OUT+'Apri le foto</a></div>':'')+
+        (m.cartella?'<div class="mrow"><span class="ico">▤</span><b>Tutti i video</b><a class="dl dl--ghost" href="'+esc(m.cartella.apri)+'" target="_blank" rel="noopener">'+ICO_OUT+'Cartella Drive</a></div>':'')+
+        '</div></article>'; }).join('');
   }
 
   function render(i) {
@@ -364,9 +409,6 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
     const group = (label, arr) => arr.length ? '<section class="group"><h3>'+label+'</h3>'+grid(arr)+'</section>' : '';
     main.innerHTML = '<div class="head"><div><p class="kicker">'+(d?fmt.format(d):'')+' · '+(p.casa===false?'Trasferta':'In casa')+'</p>'+
       '<h1 class="match">'+esc(title(p))+'</h1></div><div class="score">'+score(p)+'</div></div>'+
-      '<div class="views" role="tablist" aria-label="Sezione">'+
-      '<button class="view" role="tab" type="button" data-v="clip">Clip<span>'+all.length+'</span></button>'+
-      '<button class="view" role="tab" type="button" data-v="media">Media<span>'+mediaCount(mediaOf(p))+'</span></button></div>'+
       '<div id="view"></div>';
     const clipView = '<div class="stagebox"><div class="player" id="player"></div><aside class="info" aria-label="Informazioni">'+info(p,att,dif,d)+'</aside></div>'+
       '<div class="tabs" role="tablist" aria-label="Filtra le azioni">'+
@@ -375,7 +417,6 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
       '<button class="tab" role="tab" type="button" data-t="dif">Difesa<span>'+dif.length+'</span></button></div><div id="clips"></div>';
     const setView = v => { view = v;
       main.querySelectorAll('.view').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
-      if (v === 'media') { playing = null; drawMedia(p); history.replaceState(null, '', '#' + key(p) + '/media'); return; }
       $('view').innerHTML = clipView;
     const showTab = t => { tab = t;
       main.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === t)));
@@ -385,10 +426,9 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
     main.querySelectorAll('.tab').forEach(b => b.onclick = () => showTab(b.dataset.t));
     playing = null; showTab(tab);
     setPlayer(all.find(c => c.v) || all[0] || null, false);
-    history.replaceState(null, '', '#' + key(p));
+    history.replaceState(null, '', '#mister/' + key(p));
     };
-    main.querySelectorAll('.view').forEach(b => b.onclick = () => setView(b.dataset.v));
-    setView(view);
+    setView('clip');
   }
   list.addEventListener('click', e => { const b = e.target.closest('.m'); if (b) { render(+b.dataset.i); if (innerWidth <= 900) main.scrollIntoView({behavior:'smooth'}); } });
 
