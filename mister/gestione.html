@@ -47,6 +47,8 @@ ol.steps{margin:0;padding-left:20px;color:var(--ink)}
 ol.steps li{margin:4px 0}
 .box{border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-top:28px;display:grid;gap:12px}
 code{background:var(--surface);border-radius:6px;padding:1px 6px;font-size:14px}
+fieldset.media{border:1px solid #d2d2d7;border-radius:var(--r);padding:16px;margin:0;display:grid;gap:12px;background:#fff}
+fieldset.media legend{font:600 15px/1 var(--display);padding:0 6px}
 [hidden]{display:none!important}
 @media (max-width:700px){.card .grid{grid-template-columns:1fr 1fr}}
 </style>
@@ -66,6 +68,7 @@ code{background:var(--surface);border-radius:6px;padding:1px 6px;font-size:14px}
   <div id="editor" hidden>
     <h1>Partite</h1>
     <p>Una riga per ogni azione, scritta così: <code>Titolo dell'azione | link YouTube</code>. Senza link scrivi solo il titolo e comparirà "Video in arrivo".</p>
+    <p>Media: una riga per ogni video, scritta così: <code>Titolo del video | link Google Drive</code>. Su Drive il video va condiviso con "Chiunque abbia il link". Album Lightroom con "Consenti download" attivo.</p>
     <div class="row"><button class="btn" type="button" id="add">Aggiungi partita</button></div>
     <div class="list" id="list"></div>
 
@@ -110,7 +113,7 @@ code{background:var(--surface);border-radius:6px;padding:1px 6px;font-size:14px}
     const i = l.lastIndexOf('|'); return i < 0 ? { titolo:l, link:'' } : { titolo:l.slice(0,i).trim(), link:l.slice(i+1).trim() }; });
 
   function card(p) {
-    const el = document.createElement('article'); el.className = 'card';
+    const el = document.createElement('article'); el.className = 'card'; const m = p.media || {};
     el.innerHTML =
       '<div class="grid">'+
         '<label>Data<input type="date" name="data" value="'+esc(p.data)+'"></label>'+
@@ -120,6 +123,11 @@ code{background:var(--surface);border-radius:6px;padding:1px 6px;font-size:14px}
       '</div>'+
       '<label>Azioni di attacco<textarea name="attacco" spellcheck="false" placeholder="Ripartenza dopo palla recuperata | https://youtu.be/…">'+esc(toLines(p.attacco))+'</textarea></label>'+
       '<label>Azioni di difesa<textarea name="difesa" spellcheck="false" placeholder="Pressing alto sul portiere | https://youtu.be/…">'+esc(toLines(p.difesa))+'</textarea></label>'+
+      '<fieldset class="media"><legend>Media</legend>'+
+        '<label>Video editati (link Google Drive)<textarea name="mvideo" spellcheck="false" placeholder="Edit partita | https://drive.google.com/file/d/…">'+esc(toLines(m.video))+'</textarea></label>'+
+        '<label>Cartella Google Drive della partita<input type="url" name="mcartella" value="'+esc(m.cartella)+'" autocomplete="off" placeholder="https://drive.google.com/drive/folders/…"></label>'+
+        '<label>Galleria foto Lightroom<input type="url" name="mfoto" value="'+esc(m.foto)+'" autocomplete="off" placeholder="https://lightroom.adobe.com/shares/…"></label>'+
+      '</fieldset>'+
       '<div class="row" style="justify-content:flex-end"><button class="btn btn--danger" type="button">Elimina partita</button></div>';
     const del = el.querySelector('.btn--danger');
     del.onclick = () => { if (del.classList.contains('sure')) el.remove();
@@ -130,7 +138,8 @@ code{background:var(--surface);border-radius:6px;padding:1px 6px;font-size:14px}
     return { squadra, partite: [...document.querySelectorAll('#list .card')].map(el => {
       const v = n => el.querySelector('[name="'+n+'"]').value;
       return { data:v('data'), avversario:v('avversario').trim(), casa:v('casa')==='1', risultato:v('risultato').trim(),
-        attacco:fromLines(v('attacco')), difesa:fromLines(v('difesa')) }; }).filter(p => p.avversario || p.data) };
+        attacco:fromLines(v('attacco')), difesa:fromLines(v('difesa')),
+        media:{ video:fromLines(v('mvideo')), cartella:v('mcartella').trim(), foto:v('mfoto').trim() } }; }).filter(p => p.avversario || p.data) };
   }
 
   $('login').addEventListener('submit', async e => {

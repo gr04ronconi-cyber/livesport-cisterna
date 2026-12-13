@@ -154,6 +154,36 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
 .goals li{display:flex;gap:10px;align-items:baseline}
 .goals b{font:italic 800 17px/1 var(--display);color:var(--pink);min-width:38px}
 @media (max-width:1200px){.stagebox{grid-template-columns:minmax(0,1fr)}.stagebox .player{width:100%;min-width:0}.info{max-height:none}}
+
+/* sezione Media: video editati da Drive + galleria foto */
+.views{display:inline-flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;margin-bottom:22px}
+.view{border:0;background:none;border-radius:999px;min-height:44px;padding:0 22px;cursor:pointer;font:italic 700 18px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.view span{font:600 12px/1 var(--text);letter-spacing:0;margin-left:6px;opacity:.8}
+.view[aria-selected="true"]{background:var(--pink);color:#fff;box-shadow:0 6px 20px rgba(255,45,149,.35)}
+.media{display:grid;gap:32px}
+.mplayer{position:relative;aspect-ratio:16/9;width:min(100%,calc((100svh - 290px) * 16 / 9));min-width:min(100%,520px);border-radius:var(--r);overflow:hidden;background:#000;border:1px solid var(--line)}
+.mplayer iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mhead h3{margin:0;font:italic 700 15px/1 var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.vc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid}
+.vc[aria-current="true"]{border-color:var(--pink);box-shadow:0 0 0 1px var(--pink),0 0 24px rgba(255,45,149,.25)}
+.vc .th{border-radius:0;aspect-ratio:16/9;background-color:#000;background-size:cover}
+.vc .th .play{position:absolute;inset:0;border:0;background:none;cursor:pointer}
+.vc .th .play i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--pink);box-shadow:0 0 30px rgba(255,45,149,.6)}
+.vc .th .play i::after{content:"";position:absolute;left:22px;top:17px;border-left:16px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.vc .body{padding:14px 16px 16px;display:grid;gap:12px}
+.vc b{font-size:15px;font-weight:600;line-height:1.35}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.dl{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;background:var(--pink);color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:0;cursor:pointer}
+.dl:hover{background:#ff4aa5}
+.dl--ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.dl--ghost:hover{background:none;border-color:var(--pink)}
+.dl svg{width:16px;height:16px;flex:none}
+.foto{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.foto b{font:italic 800 26px/1 var(--display);text-transform:uppercase}
+.wait{background:var(--surface);border:1px dashed #3a3a43;border-radius:var(--r);padding:22px;color:var(--muted)}
+.wait b{color:var(--ink);display:block;margin-bottom:2px}
 </style>
 </head>
 <body>
@@ -169,7 +199,7 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
   <form id="login" autocomplete="on">
     <img class="crest" src="../assets/cisterna-lady.png" alt="Stemma Cisterna Lady" width="96" height="96">
     <h1>Area <span>riservata</span></h1>
-    <p>Le azioni di attacco e difesa, partita per partita. Inserisci la password che ti ha dato lo staff.</p>
+    <p>Clip, video e foto, partita per partita. Inserisci la password che ti ha dato lo staff.</p>
     <input type="text" name="username" value="cisterna-lady" autocomplete="username" hidden>
     <label for="pw">Password
       <input id="pw" name="password" type="password" autocomplete="current-password" required spellcheck="false" autocapitalize="none" autocorrect="off">
@@ -218,7 +248,7 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
     return null;
   }
 
-  let squadra = '', partite = [], current = 0, tab = 'tutto', playing = null, calM = null;
+  let squadra = '', partite = [], current = 0, tab = 'tutto', playing = null, calM = null, view = 'clip';
   const ym = d => d.getFullYear()*12 + d.getMonth();
   function drawCal() {
     const days = new Map(); let lo = Infinity, hi = -Infinity;
@@ -257,7 +287,8 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
     list.innerHTML = partite.map((p,i) => { const d = parseDate(p.data);
       return '<li><button class="m" type="button" data-i="'+i+'"><span class="d"><span>'+(d?d.getDate():'–')+'</span><small>'+(d?MESI[d.getMonth()]:'')+'</small></span>'+
         '<span class="t">'+esc(p.avversario)+'<small>'+(p.casa===false?'Trasferta':'In casa')+'</small></span><span class="r">'+score(p)+'</span></button></li>'; }).join('');
-    const h = decodeURIComponent(location.hash.slice(1));
+    let h = decodeURIComponent(location.hash.slice(1));
+    if (h.endsWith('/media')) { view = 'media'; h = h.slice(0, -6); }
     const start = Math.max(0, partite.findIndex(p => key(p) === h));
     render(start);
   }
@@ -285,6 +316,43 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
       '<div><dt>Video</dt><dd>'+att.length+' attacco · '+dif.length+' difesa</dd></div></dl>'+
       (goals.length ? '<p class="label">Gol nei video</p><ol class="goals">'+goals.map(g => '<li><b>'+esc(g[0])+'</b>'+esc(g[1].trim())+'</li>').join('')+'</ol>' : '');
   }
+  // link Google Drive: file (/file/d/ID, ?id=ID) oppure cartella (/folders/ID)
+  function gd(link) {
+    link = String(link||'').trim(); if (!link) return null;
+    const f = (link.match(/\/folders\/([\w-]{10,})/)||[])[1];
+    if (f) return { cartella:true, apri:link };
+    const id = (link.match(/\/file\/d\/([\w-]{10,})/)||link.match(/[?&]id=([\w-]{10,})/)||[])[1];
+    if (!id) return { apri:link };
+    return { id, apri:'https://drive.google.com/file/d/'+id+'/view', guarda:'https://drive.google.com/file/d/'+id+'/preview',
+      scarica:'https://drive.google.com/uc?export=download&id='+id, thumb:'https://drive.google.com/thumbnail?id='+id+'&sz=w800' };
+  }
+  const ICO_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg>';
+  const ICO_OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  const mediaOf = p => { const m = p.media || {};
+    return { video:(m.video||[]).map(v => ({ titolo:v.titolo, d:gd(v.link) })), cartella:gd(m.cartella), foto:String(m.foto||'').trim() }; };
+  const mediaCount = m => m.video.length + (m.foto ? 1 : 0);
+
+  function drawMedia(p) {
+    const m = mediaOf(p), box = $('view');
+    const card = (v,k) => '<article class="vc" data-k="'+k+'"><div class="th"'+(v.d&&v.d.thumb?' style="background-image:url(\''+v.d.thumb+'\')"':'')+'>'+
+      (v.d&&v.d.guarda?'<button class="play" type="button" data-k="'+k+'" aria-label="Guarda: '+esc(v.titolo)+'"><i></i></button>':(v.d?'':'<span class="soon">Video in arrivo</span>'))+'</div>'+
+      '<div class="body"><b>'+esc(v.titolo)+'</b><div class="acts">'+
+      (v.d&&v.d.scarica?'<a class="dl" href="'+esc(v.d.scarica)+'" target="_blank" rel="noopener">'+ICO_DL+'Scarica</a>':'')+
+      (v.d?'<a class="dl dl--ghost" href="'+esc(v.d.apri)+'" target="_blank" rel="noopener">'+ICO_OUT+'Apri su Drive</a>':'')+
+      '</div></div></article>';
+    box.innerHTML = '<div class="media">'+
+      '<section id="mbox" hidden><div class="mplayer" id="mplayer"></div></section>'+
+      '<section><div class="mhead"><h3>Video</h3>'+(m.cartella?'<a class="dl dl--ghost" href="'+esc(m.cartella.apri)+'" target="_blank" rel="noopener">'+ICO_OUT+'Cartella Drive della partita</a>':'')+'</div>'+
+        (m.video.length ? '<div class="vgrid">'+m.video.map(card).join('')+'</div>' : '<div class="wait"><b>Video in arrivo</b></div>')+'</section>'+
+      '<section><div class="mhead"><h3>Foto</h3></div>'+
+        (m.foto ? '<div class="foto"><b>Galleria foto</b><a class="dl" href="'+esc(m.foto)+'" target="_blank" rel="noopener">'+ICO_OUT+'Apri la galleria</a></div>' : '<div class="wait"><b>Foto in arrivo</b></div>')+'</section>'+
+      '</div>';
+    box.querySelectorAll('.play').forEach(b => b.onclick = () => { const v = m.video[+b.dataset.k], pl = $('mplayer');
+      $('mbox').hidden = false; pl.innerHTML = '<iframe src="'+esc(v.d.guarda)+'" title="'+esc(v.titolo)+'" allow="autoplay; fullscreen" allowfullscreen></iframe>';
+      box.querySelectorAll('.vc').forEach(c => c.setAttribute('aria-current', String(c.dataset.k === b.dataset.k)));
+      pl.scrollIntoView({behavior:'smooth',block:'center'}); });
+  }
+
   function render(i) {
     current = i; const p = partite[i], all = clipsOf(p), d = parseDate(p.data);
     list.querySelectorAll('.m').forEach(b => b.setAttribute('aria-current', String(+b.dataset.i === i)));
@@ -296,11 +364,19 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
     const group = (label, arr) => arr.length ? '<section class="group"><h3>'+label+'</h3>'+grid(arr)+'</section>' : '';
     main.innerHTML = '<div class="head"><div><p class="kicker">'+(d?fmt.format(d):'')+' · '+(p.casa===false?'Trasferta':'In casa')+'</p>'+
       '<h1 class="match">'+esc(title(p))+'</h1></div><div class="score">'+score(p)+'</div></div>'+
-      '<div class="stagebox"><div class="player" id="player"></div><aside class="info" aria-label="Informazioni">'+info(p,att,dif,d)+'</aside></div>'+
+      '<div class="views" role="tablist" aria-label="Sezione">'+
+      '<button class="view" role="tab" type="button" data-v="clip">Clip<span>'+all.length+'</span></button>'+
+      '<button class="view" role="tab" type="button" data-v="media">Media<span>'+mediaCount(mediaOf(p))+'</span></button></div>'+
+      '<div id="view"></div>';
+    const clipView = '<div class="stagebox"><div class="player" id="player"></div><aside class="info" aria-label="Informazioni">'+info(p,att,dif,d)+'</aside></div>'+
       '<div class="tabs" role="tablist" aria-label="Filtra le azioni">'+
       '<button class="tab" role="tab" type="button" data-t="tutto">Tutte<span>'+all.length+'</span></button>'+
       '<button class="tab" role="tab" type="button" data-t="att">Attacco<span>'+att.length+'</span></button>'+
       '<button class="tab" role="tab" type="button" data-t="dif">Difesa<span>'+dif.length+'</span></button></div><div id="clips"></div>';
+    const setView = v => { view = v;
+      main.querySelectorAll('.view').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === v)));
+      if (v === 'media') { playing = null; drawMedia(p); history.replaceState(null, '', '#' + key(p) + '/media'); return; }
+      $('view').innerHTML = clipView;
     const showTab = t => { tab = t;
       main.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === t)));
       $('clips').innerHTML = ((t!=='dif'?group('Azioni di attacco',att):'')+(t!=='att'?group('Azioni di difesa',dif):'')) || '<div class="msg">Nessun video in questa sezione.</div>';
@@ -310,6 +386,9 @@ h1.match{margin:0;font:italic 800 clamp(34px,4.4vw,64px)/.95 var(--display);text
     playing = null; showTab(tab);
     setPlayer(all.find(c => c.v) || all[0] || null, false);
     history.replaceState(null, '', '#' + key(p));
+    };
+    main.querySelectorAll('.view').forEach(b => b.onclick = () => setView(b.dataset.v));
+    setView(view);
   }
   list.addEventListener('click', e => { const b = e.target.closest('.m'); if (b) { render(+b.dataset.i); if (innerWidth <= 900) main.scrollIntoView({behavior:'smooth'}); } });
 
